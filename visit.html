@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f2e9"><title>Визит и бронирование — SUMI</title>
+  <meta name="description" content="Часы работы, ответы на вопросы и демонстрационная форма бронирования стола в SUMI."><link rel="canonical" href="https://damirsaxapo.github.io/sumi-izakaya/visit.html">
+  <meta property="og:type" content="website"><meta property="og:locale" content="ru_RU">
+  <meta property="og:title" content="Визит и бронирование — SUMI"><meta property="og:description" content="Часы работы, ответы на вопросы и демонстрационная форма бронирования стола в SUMI.">
+  <meta property="og:url" content="https://damirsaxapo.github.io/sumi-izakaya/visit.html"><meta property="og:image" content="https://damirsaxapo.github.io/sumi-izakaya/assets/hall.webp">
+  <meta name="twitter:card" content="summary_large_image"><link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=3"><link rel="stylesheet" href="multipage.css?v=3">
+  <link rel="stylesheet" href="visit.css?v=3"><script src="common.js?v=3" defer></script><script src="visit.js?v=3" defer></script>
+</head>
+<body class="page-visit">
+<a class="skip" href="#main">К содержанию</a>
+<header class="header"><div class="wrap header-inner">
+  <a class="brand" href="index.html" aria-label="SUMI — главная"><img src="assets/mark.svg" width="38" height="38" alt=""><b>SUMI</b><span>ИДЗАКАЯ<br>И КАФЕ</span></a><nav class="navigation" aria-label="Основная навигация" id="navigation"><a href="index.html">Главная</a><a href="menu.html">Меню</a><a href="kitchen.html">Кухня</a><a href="spaces.html">Залы</a></nav>
+  <a class="header-book dark-btn" href="visit.html#booking">Забронировать стол</a>
+  <button type="button" class="nav-toggle" aria-label="Открыть навигацию" aria-controls="navigation" aria-expanded="false"><i></i><i></i></button>
+</div></header>
+<nav class="wrap breadcrumbs" aria-label="Путь к странице"><a href="index.html">Главная</a><span aria-hidden="true">/</span><span aria-current="page">Визит</span></nav>
+<main id="main">
+<section class="visit-page wrap" aria-labelledby="visit-title">
+  <div class="visit-intro">
+    <h1 id="visit-title">Стол <em>для вас.</em></h1>
+    <div class="visit-hours"><span>Ежедневно</span><strong>10:00 — 23:00</strong><small>по московскому времени</small></div>
+  </div>
+
+  <div class="visit-layout">
+    <figure class="visit-photo">
+      <img id="seat-image" src="assets/room.webp" alt="Ряд высоких стульев у деревянной суши-стойки" width="1200" height="900" fetchpriority="high">
+      <figcaption>
+        <span id="seat-caption">У стойки</span>
+        <p id="seat-description">Высокие стулья у открытой кухни. Отсюда видно, как повар формует рис и обжигает лосося.</p>
+      </figcaption>
+    </figure>
+
+    <section class="visit-book" id="booking" aria-labelledby="booking-title">
+      <div class="visit-form-top"><h2 id="booking-title">Выберите стол</h2></div>
+      <form id="book-form">
+        <fieldset class="visit-fields">
+          <legend class="visit-sr-only">Параметры бронирования</legend>
+          <label class="visit-field visit-field-wide" for="visit-seat">Место
+            <select name="seat" id="visit-seat" required>
+              <option value="У стойки">У стойки</option>
+              <option value="У окна">У окна</option>
+              <option value="В зале">В зале</option>
+            </select>
+          </label>
+          <label class="visit-field" for="visit-date">Дата визита
+            <input type="date" name="date" id="visit-date" required>
+          </label>
+          <label class="visit-field" for="visit-time">Время, МСК
+            <select name="time" id="visit-time" required></select>
+          </label>
+          <label class="visit-field visit-field-wide" for="visit-guests">Количество гостей
+            <select name="guests" id="visit-guests">
+              <option value="1">1 гость</option><option value="2" selected>2 гостя</option><option value="3">3 гостя</option>
+              <option value="4">4 гостя</option><option value="5">5 гостей</option><option value="6">6 гостей</option>
+            </select>
+          </label>
+        </fieldset>
+        <p class="visit-status" id="availability" role="status"></p>
+        <button type="submit" class="primary-btn visit-submit">Посмотреть бронь</button>
+        <p class="visit-note">Демонстрационная форма. Вы увидите пример брони с выбранными параметрами. В ресторан заявка не отправляется.</p>
+      </form>
+      <section id="confirmation" hidden aria-labelledby="visit-result-title">
+        <h3 id="visit-result-title" tabindex="-1">Пример брони</h3>
+        <dl class="visit-receipt" id="booking-summary"></dl>
+        <button type="button" id="restart" class="outline-btn">Изменить выбор</button>
+        <p class="visit-note">Это пример брони. Параметры доступны в этой вкладке.</p>
+      </section>
+      <noscript>Для выбора времени и просмотра примера брони включите JavaScript.</noscript>
+    </section>
+  </div>
+
+  <div class="visit-guide">
+    <section class="visit-kitchen" aria-labelledby="visit-schedule">
+      <h2 id="visit-schedule">Время <em>для кухни.</em></h2>
+      <p>Выберите время по настроению. В меню можно посмотреть порции, состав и цены.</p>
+      <dl class="visit-timetable">
+        <div><dt>10:00 — 12:00</dt><dd><a href="menu.html?category=cafe#menu-list">Матча и кофе</a></dd></div>
+        <div><dt>12:00 — 17:00</dt><dd><a href="menu.html?category=sushi#menu-list">Обед за суши-стойкой</a></dd></div>
+        <div><dt>17:00 — 23:00</dt><dd><a href="menu.html?category=grill#menu-list">Вечер у робаты</a></dd></div>
+      </dl>
+    </section>
+    <section class="visit-faq" aria-labelledby="visit-faq-title">
+      <h2 id="visit-faq-title">Перед визитом</h2>
+      <details>
+        <summary>Где удобнее сидеть компанией?</summary>
+        <p>В зале есть широкий общий стол для блюд на компанию. Для разговора вдвоём подойдёт место у окна, а за стойкой удобнее наблюдать за поваром. <a href="spaces.html">Посмотреть залы</a></p>
+      </details>
+      <details>
+        <summary>Можно ли выбрать время на сегодня?</summary>
+        <p>Да. Для сегодняшней даты форма предлагает оставшиеся интервалы по Москве. Последнее время начала визита — 22:30, ресторан закрывается в 23:00.</p>
+      </details>
+      <details>
+        <summary>Как посмотреть состав блюд?</summary>
+        <p>Откройте карточку блюда в меню. Внутри указаны основные ингредиенты, аллергены и размер порции. <a href="menu.html">Открыть меню</a></p>
+      </details>
+      <details>
+        <summary>Где найти адрес и контакты?</summary>
+        <p>SUMI — демонстрационный проект московской идзакаи. У этого ресторана нет действующего адреса или телефона.</p>
+      </details>
+    </section>
+  </div>
+</section>
+</main>
+<footer class="site-footer" id="visit">
+  <div class="wrap footer-top"><a class="brand" href="index.html" aria-label="SUMI — главная"><img src="assets/mark.svg" width="38" height="38" alt=""><b>SUMI</b><span>ИДЗАКАЯ<br>И КАФЕ</span></a><nav aria-label="Страницы SUMI"><a href="index.html">Главная</a><a href="menu.html">Меню</a><a href="kitchen.html">Кухня</a><a href="spaces.html">Залы</a><a href="visit.html" aria-current="page">Визит</a></nav>
+    <div class="footer-hours">Ежедневно по Москве<strong>10:00 — 23:00</strong></div>
+  </div>
+  <div class="wrap footer-bottom"><span>SUMI · Демонстрационный ресторанный проект</span>
+    <button type="button" class="cookie-settings" id="cookie-settings" aria-controls="cookie-banner">Настройки cookie</button>
+  </div>
+</footer>
+<aside class="cookie-banner" id="cookie-banner" aria-labelledby="cookie-title" hidden>
+  <h2 id="cookie-title">Настройки cookie</h2>
+  <p>SUMI может запомнить ваш выбор времени визита на 180 дней. С необходимыми cookie сохраняется только ответ на этот баннер.</p>
+  <p id="cookie-current" hidden></p><div class="cookie-actions">
+    <button type="button" class="outline-btn" data-consent="essential">Только необходимые</button>
+    <button type="button" class="dark-btn" data-consent="preferences">Запоминать раздел</button>
+  </div>
+</aside>
+</body></html>

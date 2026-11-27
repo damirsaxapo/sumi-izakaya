@@ -1,0 +1,228 @@
+.menu-lead {
+  display: grid;
+  grid-template-columns: 1fr 1.13fr;
+  gap: clamp(28px, 5vw, 82px);
+  align-items: center;
+  padding-block: clamp(26px, 3.6vw, 62px);
+}
+.menu-intro h1 {
+  font-size: clamp(3.75rem, 7.6vw, 8rem);
+  line-height: 1;
+  letter-spacing: -.075em;
+  margin: .22em 0 .2em;
+}
+.menu-intro h1 em {
+  font-size: 1.04em;
+  line-height: inherit;
+  letter-spacing: -.07em;
+  color: var(--red);
+}
+.menu-deck {
+  color: var(--mute);
+  max-width: 39ch;
+  font-size: clamp(1rem, 1.25vw, 1.25rem);
+  line-height: 1.6;
+  margin: 0 0 22px;
+}
+.menu-lead-photo { overflow: hidden; }
+.menu-lead-photo img {
+  width: 100%;
+  height: clamp(260px, 25vw, 430px);
+  object-fit: cover;
+  object-position: 50% 55%;
+}
+.menu-catalog { scroll-margin-top: 15px; }
+.menu-filters {
+  border-block: 1px solid var(--line);
+  padding: 14px 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.menu-filters a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 7px 18px;
+  border-radius: 25px;
+  font-weight: 650;
+  font-size: .92rem;
+  line-height: 1.3;
+}
+.menu-filters a:hover { background: #e8e1d5; }
+.menu-filters a[aria-current] { background: var(--ink); color: var(--paper); }
+.menu-section {
+  padding-top: clamp(32px, 4.2vw, 72px);
+}
+.menu-section + .menu-section { padding-top: clamp(42px, 5vw, 84px); }
+.menu-section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(18px, 2vw, 32px);
+}
+.menu-section-head h2, .menu-pairing h2 {
+  margin: 0;
+  font-size: clamp(2.5rem, 4.5vw, 5.3rem);
+  font-weight: 550;
+  line-height: 1.06;
+  letter-spacing: -.065em;
+}
+.menu-section-head p {
+  color: var(--mute);
+  font-size: .95rem;
+  line-height: 1.55;
+  max-width: 42ch;
+}
+.menu-grid, .menu-catalog[data-category=chef] {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: clamp(15px, 2vw, 38px);
+  row-gap: 26px;
+}
+.menu-catalog[data-category=chef] .menu-filters { grid-column: 1/-1; }
+.menu-catalog[data-category=chef] .menu-section,
+.menu-catalog[data-category=chef] .menu-grid { display: contents; }
+.menu-catalog[data-category=chef] .menu-section-head { display: none; }
+.menu-item { min-width: 0; }
+.menu-item summary {
+  list-style: none;
+  cursor: pointer;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 15px;
+}
+.menu-item summary::-webkit-details-marker { display: none; }
+.menu-item summary:focus-visible { outline: 3px solid #42859a; outline-offset: 4px; }
+.menu-item .item-photo {
+  display: block;
+  aspect-ratio: 1.48;
+  overflow: hidden;
+  position: relative;
+  background: #d4c8b7;
+  margin-bottom: 13px;
+}
+.item-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .45s ease-out;
+}
+.item-plus {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  display: grid;
+  place-content: center;
+  border-radius: 50%;
+  width: 34px;
+  height: 34px;
+  color: var(--ink);
+  background: var(--paper);
+  font-size: 1.35rem;
+}
+.menu-item summary:hover img { transform: scale(1.04); }
+.item-meta { font-size: .79rem; color: var(--mute); }
+.item-line {
+  display: flex;
+  margin: 3px 0 5px;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 9px;
+}
+.item-name {
+  font-size: clamp(1.08rem, 1.55vw, 1.7rem);
+  letter-spacing: -.04em;
+  line-height: 1.23;
+}
+.item-price { white-space: nowrap; font-weight: 650; }
+.item-ingredients, .item-notes {
+  color: var(--mute);
+  font-size: .93rem;
+  line-height: 1.5;
+}
+.item-notes { padding: 10px 0; }
+.menu-pairing {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(20px, 5vw, 80px);
+  border-block-start: 1px solid var(--line);
+  padding-block: clamp(34px, 4.6vw, 74px);
+  margin-block-start: clamp(45px, 5vw, 92px);
+}
+.menu-pairing h2 { margin-top: 12px; }
+.menu-pairing h2 em { color: var(--red); }
+.menu-pairing > div:last-child > p { max-width: 55ch; line-height: 1.6; }
+.pairing-total {
+  display: flex;
+  justify-content: space-between;
+  border-block: 1px solid var(--line);
+  padding-block: 9px;
+  margin: 18px 0;
+  font-weight: 650;
+}
+.menu-dialog {
+  position: fixed;
+  border: none;
+  border-radius: 6px;
+  padding: 0;
+  width: min(480px, calc(100% - 28px));
+  max-height: 90dvh;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 20px 100px #0005;
+}
+.menu-dialog::backdrop { background: #171411b3; }
+.menu-dialog-close {
+  position: absolute;
+  right: 14px;
+  top: 14px;
+  background: var(--paper);
+  border: 0;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  font-size: 1.55rem;
+  line-height: 1;
+}
+.menu-dialog > img { width: 100%; height: 220px; object-fit: cover; }
+.menu-dialog-body { padding: clamp(20px, 3vw, 30px); }
+.menu-dialog h2 {
+  margin: 10px 0 14px;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -.055em;
+}
+.menu-dialog #dish-desc, .menu-dialog #dish-allergens { color: var(--mute); line-height: 1.55; }
+.menu-dialog #dish-allergens { font-size: .86rem; margin-top: 10px; }
+.menu-facts {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+  padding-top: 13px;
+  border-top: 1px solid var(--line);
+}
+.menu-catalog [hidden] { display: none !important; }
+@media (min-width: 1120px) {
+  .menu-section[data-section=cafe] .menu-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (max-width: 850px) {
+  .menu-grid, .menu-catalog[data-category=chef] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .menu-section-head { flex-wrap: wrap; gap: 8px; }
+  .menu-section-head p { max-width: 52ch; }
+}
+@media (max-width: 600px) {
+  .menu-lead { grid-template-columns: 1fr; gap: 22px; }
+  .menu-intro h1 { font-size: clamp(3.7rem, 13vw, 5rem); }
+  .menu-lead-photo img { height: auto; aspect-ratio: 2; }
+  .menu-filters { gap: 3px; padding-block: 10px; }
+  .menu-filters a { padding: 7px 12px; font-size: .86rem; }
+  .menu-pairing { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .menu-grid, .menu-catalog[data-category=chef] { grid-template-columns: 1fr; row-gap: 20px; }
+  .menu-item .item-photo { aspect-ratio: 1.62; }
+  .menu-dialog > img { height: 175px; }
+}

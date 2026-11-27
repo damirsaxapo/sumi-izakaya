@@ -1,43 +1,43 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f2e9">
-  <title>SUMI — идзакая и кафе</title>
-  <meta name="description" content="SUMI — японская кухня в ритме города. Суши за стойкой, овощи с робаты и матча со льдом. Демонстрационный ресторанный проект.">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f2e9"><title>SUMI — японская идзакая и кафе</title>
+  <meta name="description" content="Японский ресторан SUMI. Откройте меню суши и робаты, загляните на кухню и выберите место для визита."><link rel="canonical" href="https://damirsaxapo.github.io/sumi-izakaya/">
   <meta property="og:type" content="website"><meta property="og:locale" content="ru_RU">
-  <meta property="og:title" content="SUMI — идзакая и кафе"><meta property="og:description" content="Рис. Рыба. Огонь. Загляните за стойку и откройте меню японского ресторана SUMI.">
-  <meta property="og:image" content="https://damirsaxapo.github.io/sumi-izakaya/assets/share.jpg"><meta property="og:url" content="https://damirsaxapo.github.io/sumi-izakaya/">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/hero.webp" as="image"><link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=2"><script src="app.js?v=2" defer></script>
+  <meta property="og:title" content="SUMI — японская идзакая и кафе"><meta property="og:description" content="Японский ресторан SUMI. Откройте меню суши и робаты, загляните на кухню и выберите место для визита.">
+  <meta property="og:url" content="https://damirsaxapo.github.io/sumi-izakaya/"><meta property="og:image" content="https://damirsaxapo.github.io/sumi-izakaya/assets/share.jpg">
+  <meta name="twitter:card" content="summary_large_image"><link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/cover-fire.webp"><link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=3"><link rel="stylesheet" href="multipage.css?v=3">
+  <link rel="stylesheet" href="home.css?v=3"><script src="common.js?v=3" defer></script><script src="home.js?v=3" defer></script>
 </head>
-<body>
+<body class="page-home">
 <a class="skip" href="#main">К содержанию</a>
 <header class="header"><div class="wrap header-inner">
-  <a class="brand" href="#top" aria-label="SUMI, в начало"><img src="assets/mark.svg" width="38" height="38" alt=""><b>SUMI</b><span>ИДЗАКАЯ<br>И КАФЕ</span></a>
-  <nav class="navigation" aria-label="Основная навигация" id="navigation"><a href="#day">Когда зайти</a><a href="#menu">Меню</a><a href="#space">Где сесть</a><a href="#visit">Визит</a></nav>
-  <button class="header-book dark-btn" data-book>Забронировать стол</button>
-  <button class="nav-toggle" aria-label="Открыть навигацию" aria-controls="navigation" aria-expanded="false"><i></i><i></i></button>
+  <a class="brand" href="index.html" aria-label="SUMI — главная"><img src="assets/mark.svg" width="38" height="38" alt=""><b>SUMI</b><span>ИДЗАКАЯ<br>И КАФЕ</span></a><nav class="navigation" aria-label="Основная навигация" id="navigation"><a href="index.html" aria-current="page">Главная</a><a href="menu.html">Меню</a><a href="kitchen.html">Кухня</a><a href="spaces.html">Залы</a></nav>
+  <a class="header-book dark-btn" href="visit.html#booking">Забронировать стол</a>
+  <button type="button" class="nav-toggle" aria-label="Открыть навигацию" aria-controls="navigation" aria-expanded="false"><i></i><i></i></button>
 </div></header>
+
 <main id="main">
-<section class="hero wrap" id="top" aria-labelledby="hero-title">
-  <div class="hero-copy"><div class="eyebrow"><i class="sun"></i> Японская кухня <span class="slash">/</span> Москва</div>
-    <h1 id="hero-title">Рис. Рыба.<br><em>Огонь.</em></h1>
-    <p>Суши за стойкой, горячий уголь робаты<br class="wide"> и первая чашка матчи у окна.</p>
-    <div class="hero-actions"><a class="primary-btn" href="#menu"><svg class="menu-icon" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 4.5c4-.7 6.5 0 9 2 2.5-2 5-2.7 9-2v14c-4-.7-6.5 0-9 2-2.5-2-5-2.7-9-2zM12 6.5v14"/></svg>Смотреть меню</a><a class="outline-btn" href="#space">Выбрать стол</a></div>
-  </div>
-  <div class="hero-photo">
-    <img id="slide-img" src="assets/hero.webp" alt="Нигири с лососем на чёрной керамической тарелке" width="1280" height="1024" fetchpriority="high">
-    <div class="plate-stamp" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="ring" d="M60,60 m-46,0 a46,46 0 1,1 92,0 a46,46 0 1,1 -92,0"/></defs><circle cx="60" cy="60" r="58"/><circle cx="60" cy="60" r="35"/><text><textPath href="#ring" textLength="285">SUMI IZAKAYA • JAPANESE KITCHEN • </textPath></text></svg><span lang="ja">炭</span></div>
-    <div class="caption"><div class="caption-copy" aria-live="polite"><small id="slide-count">01 / 03</small><span id="slide-title">Нигири абури</span></div><div class="slide-controls"><button type="button" class="prev" aria-label="Предыдущий кадр"></button><button type="button" class="next" aria-label="Следующий кадр"></button></div></div>
+<section class="cover" id="top" aria-labelledby="home-title">
+  <img class="cover-image" id="cover-image" src="assets/cover-fire.webp" width="1900" height="820" fetchpriority="high" alt="Лосось абури на тёмной керамике в свете пламени">
+  <div class="wrap cover-inner">
+    <div class="cover-copy">
+      <p class="eyebrow"><i class="sun"></i> Японская кухня / Москва</p>
+      <h1 id="home-title">Рис. Рыба.<br><em>Огонь.</em></h1>
+      <p class="cover-intro">Суши за стойкой, якитори с углей и первая чашка матчи у окна.</p>
+      <div class="cover-actions"><a class="primary-btn" href="menu.html">Смотреть меню</a><a class="cover-secondary" href="spaces.html">Выбрать стол</a></div>
+    </div>
+    <div class="cover-gallery"><span id="cover-label" aria-live="polite">Нигири абури</span><div class="slide-controls">
+      <button type="button" class="prev" aria-label="Предыдущая фотография"></button><button type="button" class="next" aria-label="Следующая фотография"></button>
+    </div></div>
   </div>
 </section>
-<div class="rail" aria-hidden="true"><div class="rail-track" id="rail"></div></div>
-<section class="section wrap day" id="day" aria-labelledby="day-heading">
-  <div class="section-top">
-    <h2 id="day-heading">Когда <em>зайдёте?</em></h2>
+<div class="service-strip"><div class="wrap"><span>Идзакая и кафе</span><span>Ежедневно <strong>10:00 — 23:00</strong></span><a href="visit.html">Спланировать визит</a></div></div>
+<section class="wrap home-section day-home" id="day" aria-labelledby="day-heading">
+  <div class="home-heading"><h2 id="day-heading">Когда <em>зайдёте?</em></h2>
     <div class="period-picker" role="group" aria-label="Время визита">
       <button type="button" data-period="morning" aria-pressed="true" aria-controls="day-scene">Утро</button>
       <button type="button" data-period="lunch" aria-pressed="false" aria-controls="day-scene">Обед</button>
@@ -45,64 +45,44 @@
     </div>
   </div>
   <div class="day-scene" id="day-scene">
-    <img id="day-image" src="assets/matcha.webp" width="510" height="510" loading="lazy" alt="Матча со льдом в утреннем свете">
+    <img id="day-image" src="assets/window.webp" width="886" height="886" loading="lazy" alt="Столик у окна в утреннем свете">
     <div class="day-copy" aria-live="polite" aria-atomic="true">
       <span class="eyebrow section-label" id="day-hours">10:00 — 12:00</span>
-      <h3 id="day-title">Матча у окна</h3>
-      <p id="day-description">Бариста взбивает матчу бамбуковым венчиком. Начните день с холодного стакана у окна или чашки флэт уайта.</p>
-      <a href="#menu" id="day-menu" class="outline-btn">Открыть меню кафе</a>
+      <h3 id="day-title">Утро у окна</h3><p id="day-description">В зале тихо, за стеклом просыпается город. Бариста взбивает матчу бамбуковым венчиком, а к первым чашкам кофе на кухне готовят десерт.</p>
+      <a class="outline-btn" id="day-menu" href="menu.html?category=cafe#menu-list">Открыть меню кафе</a>
     </div>
   </div>
 </section>
-<section class="section wrap kitchen" id="menu" aria-labelledby="menu-heading">
-  <div class="section-top"><h2 id="menu-heading">Из <em>кухни.</em></h2></div>
-  <div class="filters" role="group" aria-label="Категории меню">
-    <button type="button" aria-pressed="true" data-filter="chef">Выбор шефа</button>
-    <button type="button" aria-pressed="false" data-filter="all">Всё меню</button>
-    <button type="button" aria-pressed="false" data-filter="sushi">Суши и роллы</button>
-    <button type="button" aria-pressed="false" data-filter="grill">Робата</button>
-    <button type="button" aria-pressed="false" data-filter="cafe">Кафе</button>
+<section class="home-selection" id="menu" aria-labelledby="selection-title"><div class="wrap home-section">
+  <div class="home-heading"><h2 id="selection-title">Выбор <em>шефа.</em></h2><a class="ink-link" href="menu.html">Всё меню</a></div>
+  <div class="featured-grid">
+    <a class="featured" href="menu.html?dish=salmon"><img loading="lazy" src="assets/salmon.webp" width="510" height="510" alt="Ролл с лососем и авокадо"><div><h3>Ролл с лососем</h3><strong>790 ₽</strong></div><p>Свежий лосось, авокадо и рис в тонком нори</p></a>
+    <a class="featured" href="menu.html?dish=miso"><img loading="lazy" src="assets/miso.webp" width="510" height="510" alt="Глазированный баклажан с кунжутом"><div><h3>Баклажан мисо</h3><strong>620 ₽</strong></div><p>Сладковатая глазурь, жареный кунжут и дым углей</p></a>
+    <a class="featured" href="menu.html?dish=matcha"><img loading="lazy" src="assets/matcha.webp" width="510" height="510" alt="Холодная матча с молоком в прозрачном стакане"><div><h3>Ледяная матча</h3><strong>390 ₽</strong></div><p>Матча, молоко и крупный лёд в высоком стакане</p></a>
   </div>
-  <div class="cards" id="cards"></div>
-  <noscript>В меню — ролл с лососем, нигири с тунцом, баклажан мисо, якитори, ледяная матча и флэт уайт. Для просмотра карточек включите JavaScript.</noscript>
-</section>
-<section class="space" id="space" aria-labelledby="space-heading">
-  <div class="wrap">
-    <div class="section-top room-copy"><h2 id="space-heading">Где <em>сядем?</em></h2></div>
-    <div class="seats">
-      <article class="seat">
-        <img src="assets/room.webp" alt="Высокие стулья у деревянной стойки под бумажными фонарями" width="640" height="480" loading="lazy">
-        <h3>У стойки</h3><p>Наблюдайте за руками повара и берите нигири прямо из-под ножа.</p>
-        <button type="button" class="text-btn" data-book data-seat="У стойки">Занять место у стойки</button>
-      </article>
-      <article class="seat">
-        <img src="assets/window.webp" alt="Столик на двоих у освещённого солнцем окна" width="640" height="480" loading="lazy">
-        <h3>У окна</h3><p>Небольшой стол для неспешного кофе, долгих разговоров и наблюдений за улицей.</p>
-        <button type="button" class="text-btn" data-book data-seat="У окна">Выбрать стол у окна</button>
-      </article>
-      <article class="seat">
-        <img src="assets/hall.webp" alt="Накрытый стол в тёплом свете фонарей в зале" width="640" height="480" loading="lazy">
-        <h3>В зале</h3><p>Садитесь компанией. На широком столе хватит места для роллов и нескольких блюд с робаты.</p>
-        <button type="button" class="text-btn" data-book data-seat="В зале">Выбрать стол в зале</button>
-      </article>
-    </div>
+</div></section>
+<section class="wrap home-section" id="space" aria-labelledby="inside-heading">
+  <div class="home-heading"><h2 id="inside-heading">Внутри <em>SUMI.</em></h2></div>
+  <div class="explore-grid">
+    <a class="explore" href="kitchen.html"><img src="assets/story-grill.webp" alt="Подрумяненные якитори с пореем" loading="lazy" width="510" height="510"><div><h3>За огнём</h3><p>Как устроена кухня</p></div></a>
+    <a class="explore" href="spaces.html"><img src="assets/hall.webp" alt="Общий стол под тёплым светом фонарей" loading="lazy" width="886" height="886"><div><h3>За столом</h3><p>Три места для встречи</p></div></a>
   </div>
 </section>
-<section class="visit wrap" id="visit"><div><div class="eyebrow section-label"><b></b> Визит</div><h2>Зайдёте <em>в гости?</em></h2></div><div class="hours"><span>Ежедневно, по Москве</span><strong>10:00 — 23:00</strong></div><button class="primary-btn" data-book>Забронировать стол</button></section>
 </main>
-<footer><div class="wrap foot"><a class="brand" href="#top" aria-label="SUMI, в начало"><img width="30" height="30" src="assets/mark.svg" alt=""><b>SUMI</b></a><span>Демонстрационный ресторанный проект</span><button type="button" class="cookie-settings" id="cookie-settings" aria-controls="cookie-banner">Настройки cookie</button><a href="#top">Наверх ↑</a></div></footer>
+<footer class="site-footer" id="visit">
+  <div class="wrap footer-top"><a class="brand" href="index.html" aria-label="SUMI — главная"><img src="assets/mark.svg" width="38" height="38" alt=""><b>SUMI</b><span>ИДЗАКАЯ<br>И КАФЕ</span></a><nav aria-label="Страницы SUMI"><a href="index.html" aria-current="page">Главная</a><a href="menu.html">Меню</a><a href="kitchen.html">Кухня</a><a href="spaces.html">Залы</a><a href="visit.html">Визит</a></nav>
+    <div class="footer-hours">Ежедневно по Москве<strong>10:00 — 23:00</strong></div>
+  </div>
+  <div class="wrap footer-bottom"><span>SUMI · Демонстрационный ресторанный проект</span>
+    <button type="button" class="cookie-settings" id="cookie-settings" aria-controls="cookie-banner">Настройки cookie</button>
+  </div>
+</footer>
 <aside class="cookie-banner" id="cookie-banner" aria-labelledby="cookie-title" hidden>
   <h2 id="cookie-title">Настройки cookie</h2>
-  <p>Разрешите запоминать раздел «Утро», «Обед» или «Вечер» для следующего визита. При выборе «Только необходимые» сохраним лишь ваш ответ на этот баннер. Срок хранения — 180 дней.</p>
-  <p class="cookie-current" id="cookie-current" hidden></p>
-  <div class="cookie-actions">
+  <p>SUMI может запомнить ваш выбор времени визита на 180 дней. С необходимыми cookie сохраняется только ответ на этот баннер.</p>
+  <p id="cookie-current" hidden></p><div class="cookie-actions">
     <button type="button" class="outline-btn" data-consent="essential">Только необходимые</button>
     <button type="button" class="dark-btn" data-consent="preferences">Запоминать раздел</button>
   </div>
 </aside>
-<dialog id="dish" class="modal dish-modal" aria-labelledby="dish-name"><button class="close" aria-label="Закрыть">×</button><img id="dish-img" alt=""><div class="modal-body"><div class="eyebrow section-label" id="dish-cat"></div><h2 id="dish-name"></h2><p id="dish-desc"></p><p class="allergens" id="dish-allergens"></p><div class="dish-bottom"><span id="dish-size"></span><strong id="dish-price"></strong></div></div></dialog>
-<dialog class="modal book-modal" id="booking" aria-labelledby="booking-label"><button class="close" aria-label="Закрыть">×</button><div class="modal-body"><div class="eyebrow section-label"><b></b> SUMI · Демо</div><h2 id="booking-label">Стол <em>для вас.</em></h2>
-  <form id="book-form"><p>Попробуйте выбрать стол. Это демонстрационная форма, реальная бронь не оформляется.</p><div class="form-grid"><label>Дата визита<input type="date" name="date" required></label><label>Гости<select name="guests"><option value="1">1 гость</option><option value="2" selected>2 гостя</option><option value="3">3 гостя</option><option value="4">4 гостя</option><option value="5">5 гостей</option><option value="6">6 гостей</option></select></label><label>Время (МСК)<select name="time" required></select></label><label>Место<select name="seat"><option>У стойки</option><option>У окна</option><option>В зале</option></select></label></div><p id="availability" class="availability" role="status"></p><button class="primary-btn" type="submit">Посмотреть бронь</button></form>
-  <div id="confirmation" hidden><p>Так выглядит выбранная вами бронь.</p><dl id="booking-summary"></dl><p class="demo-note">Демонстрационный пример. Данные не отправляются в ресторан.</p><button id="restart" class="primary-btn">Изменить выбор</button></div>
-</div></dialog>
 </body></html>
