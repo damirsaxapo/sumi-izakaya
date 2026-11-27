@@ -14,7 +14,7 @@ const dishes = [
 function renderMenu(filter) {
   const cards = $("#cards");
   cards.replaceChildren();
-  const items = dishes.filter(dish => filter === "chef" ? dish.chef : dish.category === filter);
+  const items = filter === "all" ? dishes : dishes.filter(dish => filter === "chef" ? dish.chef : dish.category === filter);
   for (const dish of items) {
     const card = document.createElement("button");
     card.type = "button";
@@ -140,6 +140,7 @@ function showForm() {
 document.querySelectorAll("[data-book]").forEach(button => button.addEventListener("click", () => {
   setNavigation(false);
   form.reset();
+  if (button.dataset.seat) fields.seat.value = button.dataset.seat;
   fields.date.value = dateFormat.format(new Date(Date.now() + 86400000));
   showForm();
   $("#booking").showModal();
@@ -168,4 +169,91 @@ form.addEventListener("submit", event => {
 $("#restart").addEventListener("click", () => {
   showForm();
   fields.date.focus();
+});
+
+const periods = {
+  morning: {
+    hours: "10:00 — 12:00", title: "Матча у окна", photo: "matcha",
+    alt: "Матча со льдом в утреннем свете", category: "cafe", link: "Открыть меню кафе",
+    description: "Бариста взбивает матчу бамбуковым венчиком. Начните день с холодного стакана у окна или чашки флэт уайта."
+  },
+  lunch: {
+    hours: "12:00 — 17:00", title: "Обед за суши-стойкой", photo: "tuna",
+    alt: "Два нигири с обожжённым тунцом и кунжутом", category: "sushi", link: "Открыть суши и роллы",
+    description: "Пока рис ещё тёплый, повар нарезает тунца для нигири. Добавьте на стол ролл с лососем и авокадо, чтобы разделить его на двоих."
+  },
+  evening: {
+    hours: "17:00 — 23:00", title: "Вечер у огня", photo: "yakitori",
+    alt: "Якитори с пореем и глазурью тарэ", category: "grill", link: "Открыть меню робаты",
+    description: "Над углями подрумяниваются якитори. К первой порции берите баклажан в глазури мисо и ставьте блюда в середину стола."
+  }
+};
+
+const consentCookie = "sumi_consent";
+const periodCookie = "sumi_period";
+const cookiePath = new URL(".", document.baseURI).pathname;
+
+function readCookie(name) {
+  const entry = document.cookie.split("; ").find(item => item.startsWith(name + "="));
+  return entry ? entry.slice(name.length + 1) : "";
+}
+
+function writeCookie(name, value, maxAge = 180 * 24 * 60 * 60) {
+  const secure = location.protocol === "https:" ? "; Secure" : "";
+  document.cookie = name + "=" + value + "; Max-Age=" + maxAge + "; Path=" + cookiePath + "; SameSite=Lax" + secure;
+}
+
+let consent = readCookie(consentCookie);
+if (!["essential", "preferences"].includes(consent)) consent = "";
+const savedPeriod = consent === "preferences" ? readCookie(periodCookie) : "";
+let activePeriod = Object.hasOwn(periods, savedPeriod) ? savedPeriod : "morning";
+
+function showPeriod(key) {
+  activePeriod = key;
+  const period = periods[key];
+  $("#day-image").src = "assets/" + period.photo + ".webp";
+  $("#day-image").alt = period.alt;
+  $("#day-hours").textContent = period.hours;
+  $("#day-title").textContent = period.title;
+  $("#day-description").textContent = period.description;
+  $("#day-menu").textContent = period.link;
+  document.querySelectorAll("[data-period]").forEach(button => {
+    button.setAttribute("aria-pressed", String(button.dataset.period === key));
+  });
+}
+
+showPeriod(activePeriod);
+$(".period-picker").addEventListener("click", event => {
+  const button = event.target.closest("[data-period]");
+  if (!button) return;
+  showPeriod(button.dataset.period);
+  if (consent === "preferences") writeCookie(periodCookie, activePeriod);
+});
+$("#day-menu").addEventListener("click", () => {
+  const category = periods[activePeriod].category;
+  renderMenu(category);
+  document.querySelector('[data-filter="' + category + '"]').focus({ preventScroll: true });
+});
+
+const cookieBanner = $("#cookie-banner");
+const settingsButton = $("#cookie-settings");
+cookieBanner.hidden = Boolean(consent);
+settingsButton.addEventListener("click", () => {
+  const status = $("#cookie-current");
+  status.hidden = !consent;
+  status.textContent = consent === "preferences" ? "Сейчас раздел запоминается." : "Сейчас включены только необходимые cookie.";
+  cookieBanner.hidden = false;
+  const selected = consent || "essential";
+  cookieBanner.querySelector('[data-consent="' + selected + '"]').focus();
+});
+cookieBanner.addEventListener("click", event => {
+  const button = event.target.closest("[data-consent]");
+  if (!button) return;
+  const revisiting = Boolean(consent);
+  consent = button.dataset.consent;
+  writeCookie(consentCookie, consent);
+  if (consent === "preferences") writeCookie(periodCookie, activePeriod);
+  else writeCookie(periodCookie, "", 0);
+  cookieBanner.hidden = true;
+  if (revisiting) settingsButton.focus({ preventScroll: true });
 });
