@@ -8,9 +8,9 @@
   <meta property="og:title" content="SUMI — японская идзакая и кафе"><meta property="og:description" content="Японский ресторан SUMI. Откройте меню суши и робаты, загляните на кухню и выберите место для визита.">
   <meta property="og:url" content="https://damirsaxapo.github.io/sumi-izakaya/"><meta property="og:image" content="https://damirsaxapo.github.io/sumi-izakaya/assets/share.jpg">
   <meta name="twitter:card" content="summary_large_image"><link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="preload" as="image" href="assets/cover-fire.webp"><link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=3"><link rel="stylesheet" href="multipage.css?v=3">
-  <link rel="stylesheet" href="home.css?v=3"><script src="common.js?v=3" defer></script><script src="home.js?v=3" defer></script>
+  <link rel="preload" as="image" href="assets/poster-aburi.webp"><link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=4"><link rel="stylesheet" href="multipage.css?v=4">
+  <link rel="stylesheet" href="home.css?v=4"><script src="common.js?v=4" defer></script><script src="home.js?v=4" defer></script>
 </head>
 <body class="page-home">
 <a class="skip" href="#main">К содержанию</a>
@@ -21,35 +21,60 @@
 </div></header>
 
 <main id="main">
-<section class="cover" id="top" aria-labelledby="home-title">
-  <img class="cover-image" id="cover-image" src="assets/cover-fire.webp" width="1900" height="820" fetchpriority="high" alt="Лосось абури на тёмной керамике в свете пламени">
-  <div class="wrap cover-inner">
-    <div class="cover-copy">
-      <p class="eyebrow"><i class="sun"></i> Японская кухня / Москва</p>
-      <h1 id="home-title">Рис. Рыба.<br><em>Огонь.</em></h1>
-      <p class="cover-intro">Суши за стойкой, якитори с углей и первая чашка матчи у окна.</p>
-      <div class="cover-actions"><a class="primary-btn" href="menu.html">Смотреть меню</a><a class="cover-secondary" href="spaces.html">Выбрать стол</a></div>
+<section class="cover food-poster" data-intro id="top" aria-labelledby="home-title" aria-roledescription="карусель" tabindex="0">
+  <h1 id="home-title" class="visually-hidden">SUMI — японская идзакая и кафе в Москве</h1>
+  <div class="poster-stage" aria-hidden="true">
+    <div class="poster-scene active" data-scene="aburi">
+      <div class="poster-word">Абури</div>
+      <div class="poster-object"><img src="assets/poster-aburi.webp" alt="" width="1250" height="900" fetchpriority="high" draggable="false"></div>
     </div>
-    <div class="cover-gallery"><span id="cover-label" aria-live="polite">Нигири абури</span><div class="slide-controls">
-      <button type="button" class="prev" aria-label="Предыдущая фотография"></button><button type="button" class="next" aria-label="Следующая фотография"></button>
-    </div></div>
+    <div class="poster-scene" data-scene="robata">
+      <div class="poster-word">Робата</div>
+      <div class="poster-object"><img data-src="assets/poster-robata.webp" alt="" width="1250" height="900" draggable="false"></div>
+    </div>
+    <div class="poster-scene" data-scene="matcha">
+      <div class="poster-word">Матча</div>
+      <div class="poster-object"><img data-src="assets/poster-matcha.webp" alt="" width="1250" height="900" draggable="false"></div>
+    </div>
+  </div>
+  <div class="poster-furniture wrap">
+    <div class="poster-top"><p><span class="print-sun" aria-hidden="true"></span>Японская кухня в Москве</p><p class="poster-hours">Ежедневно · 10:00 — 23:00</p></div>
+    <div class="poster-bottom">
+      <div class="poster-notes">
+        <h2 id="cover-label" aria-live="polite">Нигири абури</h2>
+        <p id="cover-notes">Лосось, тёплый рис и короткое касание огня.</p>
+        <a class="poster-cta" id="cover-dish" href="menu.html?dish=aburi">Посмотреть блюдо</a>
+      </div>
+      <div class="poster-control">
+        <div class="poster-meter" aria-hidden="true"><i class="current"></i><i></i><i></i></div>
+        <div class="slide-controls"><button type="button" class="prev" aria-label="Предыдущее блюдо"></button><span id="cover-count">1 / 3</span><button type="button" class="next" aria-label="Следующее блюдо"></button></div>
+      </div>
+    </div>
   </div>
 </section>
-<div class="service-strip"><div class="wrap"><span>Идзакая и кафе</span><span>Ежедневно <strong>10:00 — 23:00</strong></span><a href="visit.html">Спланировать визит</a></div></div>
+<nav class="home-index wrap" aria-label="Разделы ресторана">
+  <a href="menu.html">Меню<span>Суши, робата и кафе</span></a>
+  <a href="kitchen.html">Кухня<span>Рис, рыба и огонь</span></a>
+  <a href="spaces.html">Залы<span>У стойки и за столом</span></a>
+  <a href="visit.html#booking">Визит<span>Время и бронь</span></a>
+</nav>
 <section class="wrap home-section day-home" id="day" aria-labelledby="day-heading">
-  <div class="home-heading"><h2 id="day-heading">Когда <em>зайдёте?</em></h2>
-    <div class="period-picker" role="group" aria-label="Время визита">
-      <button type="button" data-period="morning" aria-pressed="true" aria-controls="day-scene">Утро</button>
-      <button type="button" data-period="lunch" aria-pressed="false" aria-controls="day-scene">Обед</button>
-      <button type="button" data-period="evening" aria-pressed="false" aria-controls="day-scene">Вечер</button>
+  <div class="day-folio">
+    <div class="day-notes">
+      <h2 id="day-heading">Когда<br><em>зайдёте?</em></h2>
+      <div class="period-picker" role="group" aria-label="Время визита">
+        <button type="button" data-period="morning" aria-pressed="true" aria-controls="day-scene">Утро <span>10—12</span></button>
+        <button type="button" data-period="lunch" aria-pressed="false" aria-controls="day-scene">Обед <span>12—17</span></button>
+        <button type="button" data-period="evening" aria-pressed="false" aria-controls="day-scene">Вечер <span>17—23</span></button>
+      </div>
     </div>
-  </div>
-  <div class="day-scene" id="day-scene">
-    <img id="day-image" src="assets/window.webp" width="886" height="886" loading="lazy" alt="Столик у окна в утреннем свете">
-    <div class="day-copy" aria-live="polite" aria-atomic="true">
-      <span class="eyebrow section-label" id="day-hours">10:00 — 12:00</span>
-      <h3 id="day-title">Утро у окна</h3><p id="day-description">В зале тихо, за стеклом просыпается город. Бариста взбивает матчу бамбуковым венчиком, а к первым чашкам кофе на кухне готовят десерт.</p>
-      <a class="outline-btn" id="day-menu" href="menu.html?category=cafe#menu-list">Открыть меню кафе</a>
+    <div id="day-scene" class="day-folio-scene">
+      <div class="day-film"><img id="day-image" src="assets/window.webp" width="886" height="886" loading="lazy" alt="Столик у окна в утреннем свете"></div>
+      <div class="day-folio-caption" aria-live="polite" aria-atomic="true">
+        <div><span class="eyebrow" id="day-hours">10:00 — 12:00</span><h3 id="day-title">Утро у окна</h3></div>
+        <p id="day-description">В зале тихо, за стеклом просыпается город. Бариста взбивает матчу бамбуковым венчиком, а к первым чашкам кофе на кухне готовят десерт.</p>
+        <a id="day-menu" href="menu.html?category=cafe#menu-list" class="ink-link">Открыть меню кафе</a>
+      </div>
     </div>
   </div>
 </section>

@@ -33,12 +33,33 @@
     timeZone: "Europe/Moscow", day: "numeric", month: "long", year: "numeric"
   });
 
-  function showSeat() {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const photo = seatImage.closest("figure");
+  let imageChange = 0;
+
+  function showSeat(animate = false) {
     const seat = Array.from(seats.values()).find(item => item.name === fields.seat.value);
+    const version = ++imageChange;
+    photo.querySelector(".visit-photo-previous")?.remove();
+    let previous;
+    if (animate && !reducedMotion.matches && seatImage.complete && seatImage.naturalWidth) {
+      previous = seatImage.cloneNode();
+      previous.removeAttribute("id");
+      previous.alt = "";
+      previous.className = "visit-photo-previous";
+      seatImage.after(previous);
+    }
     seatImage.src = "assets/" + seat.image + ".webp";
     seatImage.alt = seat.alt;
-    document.getElementById("seat-caption").textContent = seat.name;
     document.getElementById("seat-description").textContent = seat.description;
+    if (!previous) return;
+    seatImage.decode().then(() => {
+      if (version !== imageChange) return;
+      const timing = {duration: 430, easing: "cubic-bezier(.22,.72,.18,1)"};
+      seatImage.animate([{transform: "scale(1.04)"}, {transform: "scale(1)"}], timing);
+      const fade = previous.animate([{opacity: 1}, {opacity: 0}], timing);
+      fade.finished.finally(() => previous.remove());
+    }).catch(() => previous.remove());
   }
 
   function updateTimes() {
@@ -79,7 +100,7 @@
   showSeat();
   updateTimes();
 
-  fields.seat.addEventListener("change", showSeat);
+  fields.seat.addEventListener("change", () => showSeat(true));
   fields.date.addEventListener("input", updateTimes);
 
   form.addEventListener("submit", event => {
@@ -110,6 +131,8 @@
       row.append(term, detail);
       summary.append(row);
     }
+    fields.seat.disabled = true;
+    document.getElementById("booking").setAttribute("aria-labelledby", "visit-result-title");
     form.hidden = true;
     heading.hidden = true;
     confirmation.hidden = false;
@@ -117,10 +140,12 @@
   });
 
   document.getElementById("restart").addEventListener("click", () => {
+    fields.seat.disabled = false;
+    document.getElementById("booking").setAttribute("aria-labelledby", "booking-title");
     confirmation.hidden = true;
     form.hidden = false;
     heading.hidden = false;
     updateTimes();
-    fields.seat.focus();
+    fields.date.focus();
   });
 })();

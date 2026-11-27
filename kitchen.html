@@ -9,8 +9,8 @@
   <meta property="og:url" content="https://damirsaxapo.github.io/sumi-izakaya/kitchen.html"><meta property="og:image" content="https://damirsaxapo.github.io/sumi-izakaya/assets/story-grill.webp">
   <meta name="twitter:card" content="summary_large_image"><link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=3"><link rel="stylesheet" href="multipage.css?v=3">
-  <link rel="stylesheet" href="stories.css?v=3"><script src="common.js?v=3" defer></script>
+  <link rel="stylesheet" href="style.css?v=4"><link rel="stylesheet" href="multipage.css?v=4">
+  <link rel="stylesheet" href="stories.css?v=4"><script src="common.js?v=4" defer></script><script src="stories.js?v=4" defer></script>
 </head>
 <body class="page-kitchen">
 <a class="skip" href="#main">К содержанию</a>
@@ -21,56 +21,62 @@
 </div></header>
 <nav class="wrap breadcrumbs" aria-label="Путь к странице"><a href="index.html">Главная</a><span aria-hidden="true">/</span><span aria-current="page">Кухня</span></nav>
 <main id="main">
-<section class="stk-intro" aria-labelledby="kitchen-title">
-  <div class="wrap stk-mast">
-    <div>
-      <p class="st-kicker">Кухня SUMI</p>
-      <h1 id="kitchen-title" class="st-title">Над <em>углями.</em></h1>
-    </div>
-    <p class="st-lede">У суши-стойки режут рыбу, в глубине кухни тлеет робата. Разбираемся, как из риса, рыбы и огня складывается ужин в SUMI.</p>
+<section class="k-film" aria-labelledby="kitchen-title">
+  <img class="k-film-cover" src="assets/story-grill.webp" width="1700" height="850" alt="Якитори в глазури на раскалённой робате" fetchpriority="high">
+  <div class="wrap k-film-head">
+    <p class="story-label">Открытая кухня SUMI</p>
+    <h1 id="kitchen-title">Над<br><em>углями.</em></h1>
+    <a class="story-rule-link" href="#sushi-story">Зайти за стойку</a>
   </div>
-  <figure class="stk-grill">
-    <img src="assets/story-grill.webp" width="1456" height="900" alt="Шпажки якитори румянятся над тлеющими углями японского гриля" fetchpriority="high">
-    <figcaption>Робата в вечернюю смену</figcaption>
+</section>
+<nav class="k-chapter-nav" aria-label="Главы о кухне">
+  <div class="wrap">
+    <span>В этой истории</span>
+    <a href="#sushi-story">Рис</a><a href="#fish-story">Рыба</a><a href="#robata-story">Огонь</a>
+  </div>
+</nav>
+<div class="wrap k-report" data-k-report>
+  <figure class="k-monitor" aria-hidden="true">
+    <div class="k-monitor-frame">
+      <img src="assets/story-rice.webp" width="1024" height="1024" alt="" data-frame="sushi-story">
+      <img src="assets/hero.webp" width="1280" height="1024" alt="" data-frame="fish-story" loading="lazy">
+      <img src="assets/story-grill.webp" width="1700" height="850" alt="" data-frame="robata-story" loading="lazy">
+    </div>
+    <figcaption><span class="k-frame-label">Заправка риса</span><span class="k-meter"><i></i></span></figcaption>
   </figure>
-</section>
-<section class="wrap stk-sushi" aria-labelledby="sushi-story">
-  <div class="st-section-head">
-    <p class="st-kicker">Суши-стойка</p>
-    <h2 class="st-heading" id="sushi-story">Пока рис <em>тёплый.</em></h2>
+  <div class="k-transcript">
+    <article id="sushi-story" data-chapter data-caption="Заправка риса">
+      <img class="k-inline-shot" src="assets/story-rice.webp" alt="Повар заправляет рис в деревянной кадке" width="1024" height="1024" loading="lazy">
+      <p class="story-label">У рисоварки</p>
+      <h2>Пока рис<br><em>тёплый.</em></h2>
+      <p>Сначала слышно, как крышка выпускает пар. Повар пересыпает короткозёрный рис в деревянную кадку, добавляет рисовый уксус и проходится лопаткой от края к середине.</p>
+      <p>Для нигири зёрна оставляют чуть тёплыми. Ладонь придаёт рису форму, а внутри остаётся воздух. Порция держится в пальцах и легко распадается во рту.</p>
+      <a class="story-rule-link" href="menu.html?category=sushi#menu-list">Суши и роллы в меню</a>
+    </article>
+    <article id="fish-story" data-chapter data-caption="Опалённый лосось">
+      <img class="k-inline-shot" src="assets/hero.webp" alt="Нигири с опалённым лососем на чёрной тарелке" width="1280" height="1024" loading="lazy">
+      <p class="story-label">На разделочной доске</p>
+      <h2>Один<br><em>срез.</em></h2>
+      <p>Лосось и тунец режут поперёк волокон длинным движением ножа. Ломтик укладывают на рис так, чтобы его края чуть свешивались по бокам.</p>
+      <p>Для абури по поверхности рыбы быстро проходят пламенем. На лососе проступает жир, у тунца край слегка подрумянивается, а середина остаётся розовой.</p>
+      <a class="story-rule-link" href="menu.html?category=sushi#menu-list">Нигири и роллы</a>
+    </article>
+    <article id="robata-story" data-chapter data-caption="Шпажки над углями">
+      <img class="k-inline-shot" src="assets/story-grill.webp" alt="Куриные якитори с пореем над углями" width="1700" height="850" loading="lazy">
+      <p class="story-label">У робаты</p>
+      <h2>Жар<br><em>угля.</em></h2>
+      <p>На шпажках чередуются кусочки куриного бедра и порей. Повар переворачивает их над углями и кистью наносит соус тарэ. С каждым поворотом глазурь темнеет, а порей становится слаще.</p>
+      <p>Баклажан проводит над жаром дольше. Когда мякоть размягчится, её покрывают мисо и мирином и возвращают к углям на последний короткий прогрев.</p>
+      <a class="story-rule-link" href="menu.html?category=grill#menu-list">Блюда с робаты</a>
+    </article>
   </div>
-  <div class="stk-rice">
-    <figure><img loading="lazy" src="assets/story-rice.webp" width="760" height="760" alt="Повар перебирает рис деревянной лопаткой в широкой кадке"></figure>
-    <div class="stk-prose">
-      <h3>Рис</h3>
-      <p>Короткозёрный рис после варки перекладываем в широкую деревянную кадку. Пока поднимается пар, добавляем рисовый уксус и аккуратно разделяем зёрна лопаткой. Они должны держаться вместе в ладони и легко распадаться во рту.</p>
-      <h3>Рыба</h3>
-      <p>Для нигири нарезаем тунца поперёк волокон. Быстро обжигаем поверхность, оставляя середину розовой, и укладываем ломтик на тёплый рис. На лососе жар высвобождает жир, и вкус становится мягче.</p>
-      <a class="st-link" href="menu.html?category=sushi#menu-list">Суши и роллы в меню</a>
-    </div>
-  </div>
-</section>
-<section class="stk-robata" aria-labelledby="robata-story">
-  <div class="wrap stk-robata-inner">
-    <div class="stk-robata-text">
-      <p class="st-kicker">Гриль робата</p>
-      <h2 class="st-heading" id="robata-story">Жар <em>угля.</em></h2>
-      <p>Робата — открытый японский гриль. Повар меняет расстояние от углей до продукта и следит за каждой шпажкой. Два блюда хорошо показывают, каким разным бывает этот жар.</p>
-      <dl class="st-tasting">
-        <dt>Якитори с пореем</dt>
-        <dd>Куриное бедро чередуем с пореем. Соус тарэ наносим кистью в несколько приёмов, чтобы каждый слой успел схватиться на углях.</dd>
-        <dt>Баклажан мисо</dt>
-        <dd>Ждём, пока мякоть станет мягкой. Только потом добавляем мисо и мирин и ненадолго возвращаем баклажан над жаром.</dd>
-      </dl>
-      <a class="st-link" href="menu.html?category=grill#menu-list">Посмотреть блюда с робаты</a>
-    </div>
-    <figure><img loading="lazy" src="assets/miso.webp" width="510" height="510" alt="Карамелизованный на углях баклажан с глазурью мисо и кунжутом"></figure>
-  </div>
-</section>
-<div class="wrap st-next">
-  <div><p class="st-kicker">У открытой кухни</p><h2 class="st-heading">Смотреть <em>из зала.</em></h2></div>
-  <a href="spaces.html#counter" class="primary-btn">Посмотреть суши-стойку</a>
 </div>
+<section class="k-last" aria-labelledby="k-last-title">
+  <div class="wrap">
+    <div><p class="story-label">Место у открытой кухни</p><h2 id="k-last-title">Всё видно <em>со стойки.</em></h2></div>
+    <a href="spaces.html#counter" class="story-rule-link">Посмотреть суши-стойку</a>
+  </div>
+</section>
 </main>
 <footer class="site-footer" id="visit">
   <div class="wrap footer-top"><a class="brand" href="index.html" aria-label="SUMI — главная"><img src="assets/mark.svg" width="38" height="38" alt=""><b>SUMI</b><span>ИДЗАКАЯ<br>И КАФЕ</span></a><nav aria-label="Страницы SUMI"><a href="index.html">Главная</a><a href="menu.html">Меню</a><a href="kitchen.html" aria-current="page">Кухня</a><a href="spaces.html">Залы</a><a href="visit.html">Визит</a></nav>

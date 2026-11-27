@@ -9,8 +9,8 @@
   <meta property="og:url" content="https://damirsaxapo.github.io/sumi-izakaya/visit.html"><meta property="og:image" content="https://damirsaxapo.github.io/sumi-izakaya/assets/hall.webp">
   <meta name="twitter:card" content="summary_large_image"><link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=3"><link rel="stylesheet" href="multipage.css?v=3">
-  <link rel="stylesheet" href="visit.css?v=3"><script src="common.js?v=3" defer></script><script src="visit.js?v=3" defer></script>
+  <link rel="stylesheet" href="style.css?v=4"><link rel="stylesheet" href="multipage.css?v=4">
+  <link rel="stylesheet" href="visit.css?v=4"><script src="common.js?v=4" defer></script><script src="visit.js?v=4" defer></script>
 </head>
 <body class="page-visit">
 <a class="skip" href="#main">К содержанию</a>
@@ -23,56 +23,65 @@
 <main id="main">
 <section class="visit-page wrap" aria-labelledby="visit-title">
   <div class="visit-intro">
-    <h1 id="visit-title">Стол <em>для вас.</em></h1>
-    <div class="visit-hours"><span>Ежедневно</span><strong>10:00 — 23:00</strong><small>по московскому времени</small></div>
+    <h1 id="visit-title">Займите <em>место.</em></h1>
+    <div class="visit-hours"><span>Ежедневно</span><strong>10:00 — 23:00</strong><small>Москва · МСК</small></div>
   </div>
 
   <div class="visit-layout">
     <figure class="visit-photo">
       <img id="seat-image" src="assets/room.webp" alt="Ряд высоких стульев у деревянной суши-стойки" width="1200" height="900" fetchpriority="high">
       <figcaption>
-        <span id="seat-caption">У стойки</span>
+        <label for="visit-seat" class="visit-photo-label">Выберите место</label>
+        <div class="visit-seat-picker">
+          <select name="seat" id="visit-seat" form="book-form" required aria-describedby="seat-description">
+            <option value="У стойки">У стойки</option><option value="У окна">У окна</option><option value="В зале">В зале</option>
+          </select>
+        </div>
         <p id="seat-description">Высокие стулья у открытой кухни. Отсюда видно, как повар формует рис и обжигает лосося.</p>
       </figcaption>
     </figure>
 
-    <section class="visit-book" id="booking" aria-labelledby="booking-title">
-      <div class="visit-form-top"><h2 id="booking-title">Выберите стол</h2></div>
-      <form id="book-form">
-        <fieldset class="visit-fields">
-          <legend class="visit-sr-only">Параметры бронирования</legend>
-          <label class="visit-field visit-field-wide" for="visit-seat">Место
-            <select name="seat" id="visit-seat" required>
-              <option value="У стойки">У стойки</option>
-              <option value="У окна">У окна</option>
-              <option value="В зале">В зале</option>
-            </select>
-          </label>
-          <label class="visit-field" for="visit-date">Дата визита
-            <input type="date" name="date" id="visit-date" required>
-          </label>
-          <label class="visit-field" for="visit-time">Время, МСК
-            <select name="time" id="visit-time" required></select>
-          </label>
-          <label class="visit-field visit-field-wide" for="visit-guests">Количество гостей
-            <select name="guests" id="visit-guests">
-              <option value="1">1 гость</option><option value="2" selected>2 гостя</option><option value="3">3 гостя</option>
-              <option value="4">4 гостя</option><option value="5">5 гостей</option><option value="6">6 гостей</option>
-            </select>
-          </label>
-        </fieldset>
-        <p class="visit-status" id="availability" role="status"></p>
-        <button type="submit" class="primary-btn visit-submit">Посмотреть бронь</button>
-        <p class="visit-note">Демонстрационная форма. Вы увидите пример брони с выбранными параметрами. В ресторан заявка не отправляется.</p>
-      </form>
-      <section id="confirmation" hidden aria-labelledby="visit-result-title">
-        <h3 id="visit-result-title" tabindex="-1">Пример брони</h3>
-        <dl class="visit-receipt" id="booking-summary"></dl>
-        <button type="button" id="restart" class="outline-btn">Изменить выбор</button>
-        <p class="visit-note">Это пример брони. Параметры доступны в этой вкладке.</p>
+    <div class="visit-desk">
+      <section class="visit-book" id="booking" aria-labelledby="booking-title">
+        <div class="ticket-head">
+          <span class="ticket-brand" aria-label="Ресторан SUMI"><img src="assets/mark.svg" width="24" height="24" alt="">SUMI</span>
+          <span class="ticket-type">Бронирование<br>стола</span>
+        </div>
+        <h2 id="booking-title">Ваш визит</h2>
+        <form id="book-form">
+          <fieldset class="visit-fields">
+            <legend class="visit-sr-only">Параметры бронирования</legend>
+            <label class="visit-field" for="visit-date">Дата визита
+              <input type="date" name="date" id="visit-date" required>
+            </label>
+            <label class="visit-field" for="visit-time">Время, МСК
+              <select name="time" id="visit-time" required></select>
+            </label>
+            <label class="visit-field" for="visit-guests">Гости
+              <select name="guests" id="visit-guests">
+                <option value="1">1 гость</option><option value="2" selected>2 гостя</option><option value="3">3 гостя</option>
+                <option value="4">4 гостя</option><option value="5">5 гостей</option><option value="6">6 гостей</option>
+              </select>
+            </label>
+          </fieldset>
+          <p class="visit-status" id="availability" role="status"></p>
+          <div class="ticket-stub">
+            <button type="submit" class="primary-btn visit-submit">Посмотреть бронь</button>
+            <p class="visit-note">Демонстрационная форма показывает пример брони. Заявка в ресторан не отправляется.</p>
+          </div>
+        </form>
+        <section id="confirmation" hidden aria-labelledby="visit-result-title">
+          <h3 id="visit-result-title" tabindex="-1">Пример брони</h3>
+          <dl class="visit-receipt" id="booking-summary"></dl>
+          <div class="ticket-stub ticket-signed">
+            <span class="ticket-seal" aria-hidden="true">ДЕМО</span>
+            <button type="button" id="restart" class="outline-btn">Изменить выбор</button>
+            <p class="visit-note">Пример для знакомства с SUMI.</p>
+          </div>
+        </section>
+        <noscript>Для выбора времени и просмотра примера брони включите JavaScript.</noscript>
       </section>
-      <noscript>Для выбора времени и просмотра примера брони включите JavaScript.</noscript>
-    </section>
+    </div>
   </div>
 
   <div class="visit-guide">

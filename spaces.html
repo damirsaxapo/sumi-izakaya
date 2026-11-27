@@ -9,8 +9,8 @@
   <meta property="og:url" content="https://damirsaxapo.github.io/sumi-izakaya/spaces.html"><meta property="og:image" content="https://damirsaxapo.github.io/sumi-izakaya/assets/room.webp">
   <meta name="twitter:card" content="summary_large_image"><link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=3"><link rel="stylesheet" href="multipage.css?v=3">
-  <link rel="stylesheet" href="stories.css?v=3"><script src="common.js?v=3" defer></script>
+  <link rel="stylesheet" href="style.css?v=4"><link rel="stylesheet" href="multipage.css?v=4">
+  <link rel="stylesheet" href="stories.css?v=4"><script src="common.js?v=4" defer></script><script src="stories.js?v=4" defer></script>
 </head>
 <body class="page-spaces">
 <a class="skip" href="#main">К содержанию</a>
@@ -21,48 +21,57 @@
 </div></header>
 <nav class="wrap breadcrumbs" aria-label="Путь к странице"><a href="index.html">Главная</a><span aria-hidden="true">/</span><span aria-current="page">Залы</span></nav>
 <main id="main">
-<section class="wrap sts-intro" aria-labelledby="spaces-title">
-  <div>
-    <p class="st-kicker">Пространство SUMI</p>
-    <h1 id="spaces-title" class="st-title">Где <em>сядем?</em></h1>
-  </div>
-  <div class="sts-intro-copy">
-    <p class="st-lede">Один ресторан, три разных места. У стойки слышно кухню, у окна видна улица, в глубине зала удобно собрать друзей за одним столом.</p>
-    <nav class="sts-jumps" aria-label="Выбор зоны ресторана">
-      <a href="#counter">Стойка</a><a href="#window">У окна</a><a href="#hall">Зал</a>
-    </nav>
-  </div>
+<section class="wrap r-head" aria-labelledby="spaces-title">
+  <div><p class="story-label">Пространство SUMI</p><h1 id="spaces-title">Где <em>сядем?</em></h1></div>
+  <p>У стойки слышно кухню, у окна видна улица, а в глубине зала можно разделить ужин с друзьями.</p>
 </section>
-<section class="sts-counter" id="counter" aria-labelledby="sts-counter-title">
-  <div class="wrap sts-counter-inner">
-    <figure><img src="assets/room.webp" width="1200" height="800" fetchpriority="high" alt="Деревянная суши-стойка с высокими стульями под тёплыми бумажными фонарями"></figure>
-    <div class="sts-counter-copy">
-      <p class="st-kicker">У открытой кухни</p>
-      <h2 class="st-heading" id="sts-counter-title">За <em>стойкой.</em></h2>
-      <p>Здесь садятся плечом к плечу. На расстоянии вытянутой руки повар собирает нигири, опаляет лосося и передаёт тарелку через столешницу.</p>
-      <dl class="sts-facts"><dt>Посадка</dt><dd>Высокий стул, лицом к кухне</dd><dt>Хороший повод</dt><dd>Прийти одному или поужинать вдвоём</dd></dl>
-      <a class="primary-btn" href="visit.html?seat=counter#booking">Занять место у стойки</a>
+<div class="r-explorer" data-room-explorer>
+  <div class="wrap r-explorer-inner">
+    <div class="r-plan-side">
+      <h2>План зала</h2>
+      <p>Выберите место на схеме.</p>
+      <nav class="r-plan" aria-label="Зоны на плане ресторана">
+        <a href="#counter" class="r-zone r-counter" data-room="counter" aria-controls="room-view"><i class="r-bar" aria-hidden="true"></i><span>Стойка</span></a>
+        <a href="#window" class="r-zone r-window" data-room="window" aria-controls="room-view"><i class="r-duo" aria-hidden="true"></i><span>У окна</span></a>
+        <a href="#hall" class="r-zone r-hall" data-room="hall" aria-controls="room-view"><i class="r-table" aria-hidden="true"></i><span>Зал</span></a>
+      </nav>
+    </div>
+    <div class="r-view" id="room-view">
+      <img src="assets/room.webp" data-room-image="counter" width="1500" height="1000" alt="Деревянная суши-стойка с высокими стульями и бумажными фонарями" fetchpriority="high">
+      <img src="assets/window.webp" data-room-image="window" width="887" height="887" alt="Небольшой столик с чашкой матчи у освещённого окна" loading="lazy">
+      <img src="assets/hall.webp" data-room-image="hall" width="887" height="887" alt="Накрытый обеденный стол под бумажными фонарями" loading="lazy">
+      <div class="r-view-text" aria-live="polite" aria-atomic="true">
+        <span class="story-label" data-view-kicker>У открытой кухни</span>
+        <h2 data-view-title>За стойкой</h2>
+        <a class="story-rule-link" data-view-link href="#counter">О месте и бронировании</a>
+      </div>
     </div>
   </div>
-</section>
-<div class="wrap sts-zones">
-  <section id="window" class="sts-zone" aria-labelledby="sts-window-title">
-    <figure><img src="assets/window.webp" width="860" height="860" loading="lazy" alt="Два кресла и чашка матчи на деревянном столике у солнечного окна"></figure>
-    <p class="st-kicker">Кафе</p>
-    <h2 class="st-heading" id="sts-window-title">У <em>окна.</em></h2>
-    <p>Утром сюда падает свет с улицы. На небольшом столе помещаются две чашки и тарелка роллов. Это место для разговора лицом к лицу и паузы между городскими делами.</p>
-    <dl class="sts-facts"><dt>Посадка</dt><dd>Столик на двоих, стулья со спинкой</dd><dt>Что заказать</dt><dd>Матчу со льдом или флэт уайт</dd></dl>
-    <a class="outline-btn" href="visit.html?seat=window#booking">Выбрать стол у окна</a>
-  </section>
-  <section id="hall" class="sts-zone" aria-labelledby="sts-hall-title">
-    <figure><img src="assets/hall.webp" width="860" height="860" loading="lazy" alt="Обеденный стол с керамическими мисками под фонарями в глубине зала"></figure>
-    <p class="st-kicker">Общий стол</p>
-    <h2 class="st-heading" id="sts-hall-title">В <em>зале.</em></h2>
-    <p>В глубине ресторана свет приглушён, а стол шире. Здесь удобно поставить всё в центр и передавать друг другу блюда, пока с кухни выносят следующую порцию.</p>
-    <dl class="sts-facts"><dt>Посадка</dt><dd>Обеденный стол для компании</dd><dt>Что заказать</dt><dd>Якитори, баклажан мисо и роллы на всех</dd></dl>
-    <a class="outline-btn" href="visit.html?seat=hall#booking">Выбрать стол в зале</a>
-  </section>
 </div>
+<section class="wrap r-directory" aria-labelledby="room-details-title">
+  <p class="story-label">Посадка и бронирование</p>
+  <h2 id="room-details-title">Выбрать <em>место.</em></h2>
+  <div class="r-list">
+    <article id="counter" data-zone-title="За стойкой" data-zone-kicker="У открытой кухни">
+      <img src="assets/room.webp" width="500" height="380" alt="Посадка у суши-стойки" loading="lazy">
+      <div><p class="story-label">Высокие стулья</p><h3 id="sts-counter-title">За стойкой</h3>
+      <p>Сюда удобно прийти одному или вдвоём. Гости сидят плечом к плечу и видят, как повар опаляет лосося и передаёт готовые нигири через столешницу.</p></div>
+      <a class="story-rule-link" href="visit.html?seat=counter#booking">Занять место у стойки</a>
+    </article>
+    <article id="window" data-zone-title="У окна" data-zone-kicker="Кафе у окна">
+      <img src="assets/window.webp" width="500" height="380" alt="Два стула за столиком у окна" loading="lazy">
+      <div><p class="story-label">Столик на двоих</p><h3 id="sts-window-title">У окна</h3>
+      <p>Утром солнце ложится прямо на стол. Здесь сидят лицом к лицу, берут матчу со льдом или флэт уайт и задерживаются после последнего глотка.</p></div>
+      <a class="story-rule-link" href="visit.html?seat=window#booking">Выбрать стол у окна</a>
+    </article>
+    <article id="hall" data-zone-title="В зале" data-zone-kicker="В глубине идзакаи">
+      <img src="assets/hall.webp" width="500" height="380" alt="Деревянный стол для компании" loading="lazy">
+      <div><p class="story-label">Для компании</p><h3 id="sts-hall-title">В зале</h3>
+      <p>Над общим столом горят бумажные фонари. На широкой столешнице хватает места для якитори, баклажана мисо и нескольких тарелок роллов в центре.</p></div>
+      <a class="story-rule-link" href="visit.html?seat=hall#booking">Выбрать стол в зале</a>
+    </article>
+  </div>
+</section>
 </main>
 <footer class="site-footer" id="visit">
   <div class="wrap footer-top"><a class="brand" href="index.html" aria-label="SUMI — главная"><img src="assets/mark.svg" width="38" height="38" alt=""><b>SUMI</b><span>ИДЗАКАЯ<br>И КАФЕ</span></a><nav aria-label="Страницы SUMI"><a href="index.html">Главная</a><a href="menu.html">Меню</a><a href="kitchen.html">Кухня</a><a href="spaces.html" aria-current="page">Залы</a><a href="visit.html">Визит</a></nav>

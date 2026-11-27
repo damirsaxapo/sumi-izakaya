@@ -9,8 +9,8 @@
   <meta property="og:url" content="https://damirsaxapo.github.io/sumi-izakaya/menu.html"><meta property="og:image" content="https://damirsaxapo.github.io/sumi-izakaya/assets/salmon.webp">
   <meta name="twitter:card" content="summary_large_image"><link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=3"><link rel="stylesheet" href="multipage.css?v=3">
-  <link rel="stylesheet" href="menu.css?v=3"><script src="common.js?v=3" defer></script><script src="menu.js?v=3" defer></script>
+  <link rel="stylesheet" href="style.css?v=4"><link rel="stylesheet" href="multipage.css?v=4">
+  <link rel="stylesheet" href="menu.css?v=4"><script src="common.js?v=4" defer></script><script src="menu.js?v=4" defer></script>
 </head>
 <body class="page-menu">
 <a class="skip" href="#main">К содержанию</a>
@@ -23,13 +23,14 @@
 <main id="main">
 <section class="menu-lead wrap" aria-labelledby="menu-title">
   <div class="menu-intro">
-    <p class="eyebrow section-label"><b></b> Идзакая и кафе</p>
-    <h1 id="menu-title">Меню <em>SUMI</em></h1>
-    <p class="menu-deck">Начните с пары нигири, разделите якитори за столом и оставьте место для чизкейка с матчей.</p>
-    <a class="outline-btn" href="visit.html">Выбрать стол</a>
+    <p class="menu-imprint">SUMI <span>Идзакая и кафе</span></p>
+    <h1 id="menu-title">Меню</h1>
+    <p class="menu-deck">Нигири из-под ножа, шпажки прямо с углей и матча, взбитая к вашей чашке.</p>
+    <a class="menu-cover-link" href="#menu-list">К блюдам</a>
   </div>
   <figure class="menu-lead-photo">
-    <img src="assets/hero.webp" width="1448" height="1086" alt="Три нигири с лососем на тёмной керамике">
+    <img src="assets/yakitori.webp" width="510" height="510" alt="Подрумяненные над углями шпажки с курицей и пореем" fetchpriority="high">
+    <figcaption><a href="menu.html?dish=yakitori" data-open-dish="yakitori"><span>Якитори с пореем</span><strong>650 ₽</strong></a></figcaption>
   </figure>
 </section>
 <div class="menu-catalog wrap" id="menu-list">
@@ -63,6 +64,15 @@
           <span class="item-ingredients">Тунец, кунжут, тёплый рис</span>
         </summary>
         <div class="item-notes"><p class="item-description">Обжигаем тунец с одной стороны, чтобы середина осталась розовой. Кладём на тёплый рис, смазываем соевым соусом и посыпаем жареным кунжутом.</p><p class="item-allergens">Аллергены — рыба, кунжут, соя, пшеница.</p></div>
+      </details>
+      <details class="menu-item" data-dish="aburi">
+        <summary aria-label="Нигири абури, 490 рублей. Подробнее">
+          <span class="item-photo"><img loading="lazy" src="assets/hero.webp" width="1448" height="1086" alt=""><span class="item-plus" aria-hidden="true">+</span></span>
+          <span class="item-meta">2 шт. · 80 г</span>
+          <span class="item-line"><strong class="item-name">Нигири абури</strong><span class="item-price">490 ₽</span></span>
+          <span class="item-ingredients">Опалённый лосось, тёплый рис</span>
+        </summary>
+        <div class="item-notes"><p class="item-description">Собираем нигири вручную и опаляем ломтик лосося перед подачей. Верхний слой рыбы слегка подрумянивается, а середина остаётся нежной. Соевый соус подаём отдельно.</p><p class="item-allergens">Аллергены — рыба, соя, пшеница в соусе.</p></div>
       </details>
       <details class="menu-item" data-dish="kappa">
         <summary aria-label="Каппа-маки, 340 рублей. Подробнее">
@@ -156,20 +166,35 @@
   </section>
 </div>
 <section class="menu-pairing wrap" aria-labelledby="pairing-title">
-  <div><p class="eyebrow section-label"><b></b> На двоих</p><h2 id="pairing-title">Как собрать <em>ужин?</em></h2></div>
-  <div><p>Возьмите ролл с лососем на стол. Пока готовится горячее, разделите восемь кусочков. Следом закажите по шпажке якитори и баклажан мисо на двоих.</p>
-    <p class="pairing-total">Три блюда <span>2 060 ₽</span></p>
-    <a href="visit.html" class="dark-btn">Забронировать стол</a>
+  <div class="pairing-intro">
+    <p class="eyebrow section-label"><b></b> Ужин на двоих</p>
+    <h2 id="pairing-title">На общий <em>стол.</em></h2>
+    <p>Начните с ролла на восемь кусочков. Следом возьмите по шпажке якитори и разделите горячий баклажан в глазури мисо.</p>
+    <a href="visit.html" class="dark-btn">Выбрать стол</a>
+  </div>
+  <div class="menu-check">
+    <h3>Заказ на двоих</h3>
+    <ul>
+      <li><a href="menu.html?dish=salmon" data-open-dish="salmon">Ролл с лососем</a><span>790 ₽</span></li>
+      <li><a href="menu.html?dish=yakitori" data-open-dish="yakitori">Якитори с пореем</a><span>650 ₽</span></li>
+      <li><a href="menu.html?dish=miso" data-open-dish="miso">Баклажан мисо</a><span>620 ₽</span></li>
+    </ul>
+    <p class="pairing-total">Всего <strong>2 060 ₽</strong></p>
   </div>
 </section>
 <dialog id="dish" class="menu-dialog" aria-labelledby="dish-name">
   <button class="menu-dialog-close" type="button" aria-label="Закрыть карточку">×</button>
-  <img id="dish-img" width="512" height="512" alt="">
+  <div class="dish-plate"><img id="dish-img" width="512" height="512" alt=""></div>
   <div class="menu-dialog-body">
     <p class="eyebrow section-label" id="dish-cat"></p>
     <h2 id="dish-name"></h2>
     <p id="dish-desc"></p><p id="dish-allergens"></p>
     <div class="menu-facts"><span id="dish-size"></span><strong id="dish-price"></strong></div>
+    <nav class="dish-turn" aria-label="Листать блюда в разделе">
+      <button type="button" data-step="-1" aria-label="Предыдущее блюдо">Назад</button>
+      <span id="dish-position" aria-live="polite" aria-atomic="true"></span>
+      <button type="button" data-step="1" aria-label="Следующее блюдо">Дальше</button>
+    </nav>
   </div>
 </dialog>
 </main>
