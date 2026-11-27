@@ -2,15 +2,15 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#f6f2e9"><title>SUMI — японская идзакая и кафе</title>
-  <meta name="description" content="Японский ресторан SUMI. Откройте меню суши и робаты, загляните на кухню и выберите место для визита."><link rel="canonical" href="https://damirsaxapo.github.io/sumi-izakaya/">
+  <meta name="theme-color" content="#9d391c"><title>SUMI — японская идзакая и кафе</title>
+  <meta name="description" content="Якисоба с креветками от вока до тарелки. Откройте меню SUMI, загляните на кухню и выберите стол в японской идзакае."><link rel="canonical" href="https://damirsaxapo.github.io/sumi-izakaya/">
   <meta property="og:type" content="website"><meta property="og:locale" content="ru_RU">
-  <meta property="og:title" content="SUMI — японская идзакая и кафе"><meta property="og:description" content="Японский ресторан SUMI. Откройте меню суши и робаты, загляните на кухню и выберите место для визита.">
-  <meta property="og:url" content="https://damirsaxapo.github.io/sumi-izakaya/"><meta property="og:image" content="https://damirsaxapo.github.io/sumi-izakaya/assets/share.jpg">
+  <meta property="og:title" content="SUMI — японская идзакая и кафе"><meta property="og:description" content="Якисоба с креветками от вока до тарелки. Откройте меню SUMI, загляните на кухню и выберите стол в японской идзакае.">
+  <meta property="og:url" content="https://damirsaxapo.github.io/sumi-izakaya/"><meta property="og:image" content="https://damirsaxapo.github.io/sumi-izakaya/assets/share.jpg?v=5"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Лапша с креветкой и лаймом на палочках — SUMI">
   <meta name="twitter:card" content="summary_large_image"><link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="preload" as="image" href="assets/poster-aburi.webp"><link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=4"><link rel="stylesheet" href="multipage.css?v=4">
-  <link rel="stylesheet" href="home.css?v=4"><script src="common.js?v=4" defer></script><script src="home.js?v=4" defer></script>
+  <link rel="preload" as="image" href="assets/ballet-bite.webp"><link rel="preload" as="font" type="font/woff2" href="assets/playfair.woff2" crossorigin><link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=5"><link rel="stylesheet" href="multipage.css?v=5">
+  <link rel="stylesheet" href="home.css?v=5"><script src="common.js?v=5" defer></script><script src="home.js?v=5" defer></script><link rel="stylesheet" href="ballet.css?v=5"><script src="ballet.js?v=5" defer></script>
 </head>
 <body class="page-home">
 <a class="skip" href="#main">К содержанию</a>
@@ -21,38 +21,50 @@
 </div></header>
 
 <main id="main">
-<section class="cover food-poster" data-intro id="top" aria-labelledby="home-title" aria-roledescription="карусель" tabindex="0">
-  <h1 id="home-title" class="visually-hidden">SUMI — японская идзакая и кафе в Москве</h1>
-  <div class="poster-stage" aria-hidden="true">
-    <div class="poster-scene active" data-scene="aburi">
-      <div class="poster-word">Абури</div>
-      <div class="poster-object"><img src="assets/poster-aburi.webp" alt="" width="1250" height="900" fetchpriority="high" draggable="false"></div>
+<section class="ballet" id="top" aria-label="Якисоба SUMI в трёх главах">
+  <div class="ballet-track" aria-hidden="true"><span id="ingredients"></span><span id="serving"></span></div>
+  <div class="ballet-frame" data-chapter="0">
+    <div class="ballet-art" aria-hidden="true">
+      <img class="ballet-sprite" data-object="bite" src="assets/ballet-bite.webp" alt="" fetchpriority="high" draggable="false">
+      <img class="ballet-sprite" data-object="plate" src="assets/ballet-plate.webp" alt="" draggable="false">
+      <img class="ballet-sprite" data-object="noodles" src="assets/ballet-noodles.webp" alt="" draggable="false">
+      <img class="ballet-sprite" data-object="prawn" src="assets/ballet-prawn.webp" alt="" draggable="false">
+      <img class="ballet-sprite" data-object="lime" src="assets/ballet-lime.webp" alt="" draggable="false">
+      <img class="ballet-sprite" data-object="scallion" src="assets/ballet-scallion.webp" alt="" draggable="false">
+      <span class="ballet-label label-noodles">Пшеничная лапша</span>
+      <span class="ballet-label label-prawn">Креветка</span>
+      <span class="ballet-label label-lime">Свежий лайм</span>
+      <span class="ballet-label label-scallion">Зелёный лук</span>
     </div>
-    <div class="poster-scene" data-scene="robata">
-      <div class="poster-word">Робата</div>
-      <div class="poster-object"><img data-src="assets/poster-robata.webp" alt="" width="1250" height="900" draggable="false"></div>
+    <div class="ballet-copy ballet-opening" data-copy="0">
+      <p class="ballet-kicker">Якисоба с креветками</p>
+      <h1 id="home-title">С пылу,<br> с вока.</h1>
+      <p class="ballet-note">Лапша на сильном огне, жареные креветки и сок свежего лайма.</p>
+      <a class="ballet-button" href="menu.html#yakisoba">Блюдо в меню <span aria-hidden="true">↗</span></a>
     </div>
-    <div class="poster-scene" data-scene="matcha">
-      <div class="poster-word">Матча</div>
-      <div class="poster-object"><img data-src="assets/poster-matcha.webp" alt="" width="1250" height="900" draggable="false"></div>
+    <div class="ballet-copy ballet-middle" data-copy="1" inert aria-hidden="true">
+      <p class="ballet-kicker">Состав блюда</p>
+      <h2>Внутри<br> якисобы.</h2>
+      <p class="ballet-note">Креветки подрумяниваем отдельно. Лапшу перемешиваем с соусом, зелёный лук кладём в самом конце.</p>
+      <span class="visually-hidden">Пшеничная лапша, креветки, свежий лайм и зелёный лук.</span>
     </div>
-  </div>
-  <div class="poster-furniture wrap">
-    <div class="poster-top"><p><span class="print-sun" aria-hidden="true"></span>Японская кухня в Москве</p><p class="poster-hours">Ежедневно · 10:00 — 23:00</p></div>
-    <div class="poster-bottom">
-      <div class="poster-notes">
-        <h2 id="cover-label" aria-live="polite">Нигири абури</h2>
-        <p id="cover-notes">Лосось, тёплый рис и короткое касание огня.</p>
-        <a class="poster-cta" id="cover-dish" href="menu.html?dish=aburi">Посмотреть блюдо</a>
-      </div>
-      <div class="poster-control">
-        <div class="poster-meter" aria-hidden="true"><i class="current"></i><i></i><i></i></div>
-        <div class="slide-controls"><button type="button" class="prev" aria-label="Предыдущее блюдо"></button><span id="cover-count">1 / 3</span><button type="button" class="next" aria-label="Следующее блюдо"></button></div>
-      </div>
+    <div class="ballet-copy ballet-finale" data-copy="2" inert aria-hidden="true">
+      <p class="ballet-kicker">Подача · Якисоба с креветками</p>
+      <h2>Ваш стол ждёт.</h2>
+      <a class="ballet-button" href="visit.html#booking">Забронировать стол <span aria-hidden="true">↗</span></a>
+    </div>
+    <nav class="ballet-rail" aria-label="Главы истории о якисобе">
+      <a href="#top" aria-label="Первая глава. С вока" aria-current="step"><span>01</span><i></i></a>
+      <a href="#ingredients" aria-label="Вторая глава. Ингредиенты"><span>02</span><i></i></a>
+      <a href="#serving" aria-label="Третья глава. Подача"><span>03</span><i></i></a>
+    </nav>
+    <div class="ballet-foot"><span class="ballet-chapter">01 / 03<span>С вока</span></span>
+      <a class="ballet-next" href="#ingredients"><span>Листать дальше</span><b aria-hidden="true">↓</b></a>
     </div>
   </div>
 </section>
-<nav class="home-index wrap" aria-label="Разделы ресторана">
+
+<nav id="restaurant" class="home-index wrap" aria-label="Разделы ресторана">
   <a href="menu.html">Меню<span>Суши, робата и кафе</span></a>
   <a href="kitchen.html">Кухня<span>Рис, рыба и огонь</span></a>
   <a href="spaces.html">Залы<span>У стойки и за столом</span></a>
@@ -74,6 +86,37 @@
         <div><span class="eyebrow" id="day-hours">10:00 — 12:00</span><h3 id="day-title">Утро у окна</h3></div>
         <p id="day-description">В зале тихо, за стеклом просыпается город. Бариста взбивает матчу бамбуковым венчиком, а к первым чашкам кофе на кухне готовят десерт.</p>
         <a id="day-menu" href="menu.html?category=cafe#menu-list" class="ink-link">Открыть меню кафе</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="cover food-poster" aria-labelledby="poster-title" aria-roledescription="карусель" tabindex="0">
+  <h2 id="poster-title" class="visually-hidden">Три блюда SUMI</h2>
+  <div class="poster-stage" aria-hidden="true">
+    <div class="poster-scene active" data-scene="aburi">
+      <div class="poster-word">Абури</div>
+      <div class="poster-object"><img src="assets/poster-aburi.webp" alt="" width="1250" height="900" loading="lazy" draggable="false"></div>
+    </div>
+    <div class="poster-scene" data-scene="robata">
+      <div class="poster-word">Робата</div>
+      <div class="poster-object"><img data-src="assets/poster-robata.webp" alt="" width="1250" height="900" draggable="false"></div>
+    </div>
+    <div class="poster-scene" data-scene="matcha">
+      <div class="poster-word">Матча</div>
+      <div class="poster-object"><img data-src="assets/poster-matcha.webp" alt="" width="1250" height="900" draggable="false"></div>
+    </div>
+  </div>
+  <div class="poster-furniture wrap">
+    <div class="poster-top"><p><span class="print-sun" aria-hidden="true"></span>Японская кухня в Москве</p><p class="poster-hours">Ежедневно · 10:00 — 23:00</p></div>
+    <div class="poster-bottom">
+      <div class="poster-notes">
+        <h2 id="cover-label" aria-live="polite">Нигири абури</h2>
+        <p id="cover-notes">Лосось, тёплый рис и короткое касание огня.</p>
+        <a class="poster-cta" id="cover-dish" href="menu.html?dish=aburi">Посмотреть блюдо</a>
+      </div>
+      <div class="poster-control">
+        <div class="poster-meter" aria-hidden="true"><i class="current"></i><i></i><i></i></div>
+        <div class="slide-controls"><button type="button" class="prev" aria-label="Предыдущее блюдо"></button><span id="cover-count">1 / 3</span><button type="button" class="next" aria-label="Следующее блюдо"></button></div>
       </div>
     </div>
   </div>

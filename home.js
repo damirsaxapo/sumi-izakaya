@@ -25,10 +25,14 @@
     return img;
   }
 
-  // Decode secondary cutouts after the first page load, so changing slides feels immediate.
+  // Fetch the secondary cutouts as the dish carousel approaches the viewport.
   function prepareSlides() { scenes.forEach((scene, i) => loadScene(i)); }
-  if (document.readyState === "complete") prepareSlides();
-  else window.addEventListener("load", prepareSlides, { once: true });
+  const nearby = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    nearby.disconnect();
+    prepareSlides();
+  }, { rootMargin:"500px" });
+  nearby.observe(poster);
 
   function animateIn(element, frames, duration) {
     element.getAnimations().forEach(animation => animation.cancel());

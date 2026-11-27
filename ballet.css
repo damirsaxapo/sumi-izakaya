@@ -1,0 +1,188 @@
+@font-face {
+  font-family: "Playfair SUMI";
+  src: url(assets/playfair.woff2) format("woff2");
+  font-weight: 400 900;
+  font-display: swap;
+}
+/* The scroll stage has its own transitions and can be entered at any chapter. */
+@view-transition { navigation: none; }
+
+.page-home {
+  --rust: #9d391c;
+  --cream: #fff5dc;
+  --espresso: #311c15;
+  --bar-height: 70px;
+  --frame-height: max(390px, calc(100svh - var(--bar-height)));
+  --scene-paper: var(--rust);
+  --scene-ink: var(--cream);
+}
+html:has(.ballet) { scroll-padding-top: 0; }
+.page-home .header {
+  position: sticky; top: 0; z-index: 8; color: var(--scene-ink);
+  background: var(--scene-paper); border-bottom: 0;
+}
+.page-home .header-inner { height: var(--bar-height); }
+.page-home .header .brand { gap: 9px; }
+.page-home .header .brand img { display: none; }
+.page-home .header .brand b {
+  font: 650 clamp(36px,3.1vw,56px)/1 "Playfair SUMI", Georgia, serif;
+  letter-spacing: -.08em;
+}
+.page-home .header .brand span { font-size: .56rem; letter-spacing: .14em; font-weight: 600; }
+.page-home .header .navigation { gap: clamp(18px,2.4vw,48px); font-size: .74rem; letter-spacing: .1em; text-transform: uppercase; }
+.page-home .header .navigation a { color: inherit; }
+.page-home .header-book {
+  color: inherit; border: 1px solid currentColor; background: transparent;
+  border-radius: 99px; padding: 10px 19px; font-size: .76rem;
+}
+.page-home .nav-toggle i { background: currentColor; }
+.ballet { position: relative; background: var(--cream); }
+.ballet[data-interactive] { height: calc(var(--frame-height) + 170svh); }
+.ballet-frame {
+  height: var(--frame-height); position: sticky; top: var(--bar-height); isolation: isolate;
+  overflow: hidden; background: var(--rust); color: var(--cream);
+}
+.ballet-track { position: absolute; inset: 0 0 var(--frame-height); pointer-events: none; }
+.ballet, .ballet-track span, #restaurant { scroll-margin-top: var(--bar-height); }
+.ballet-track span { position: absolute; top: 50%; }
+.ballet-track #serving { top: 100%; }
+.ballet-art { position: absolute; inset: 0; user-select: none; pointer-events: none; }
+.ballet-sprite {
+  position: absolute; left: 0; top: 0; opacity: 0; object-fit: contain;
+  max-width: none; transform-origin: center; pointer-events: none;
+}
+[data-object=bite] {
+  left: 75%; top: 45%; transform: translate(-50%,-50%); opacity: 1;
+  width: 59%; height: 96%;
+}
+[data-interactive] [data-object=bite] { left: 0; top: 0; }
+[data-object=plate] { width: min(66%, 128vh); height: 56%; }
+[data-object=noodles] { width: 26%; height: 73%; }
+[data-object=prawn] { width: 13%; height: 23%; }
+[data-object=lime] { width: 9.5%; height: 17%; }
+[data-object=scallion] { width: 8%; height: 13%; }
+.ballet-copy { position: absolute; z-index: 1; }
+.ballet-copy[aria-hidden=true] { pointer-events: none; }
+.ballet-opening, .ballet-middle { left: 8.2%; top: 45%; transform: translateY(-50%); width: 34%; }
+.ballet-copy h1, .ballet-copy h2 {
+  font-family: "Playfair SUMI",Georgia,serif; color: inherit;
+  font-weight: 600; letter-spacing: -.065em; line-height: .87; text-transform: uppercase;
+  margin: 0;
+}
+.ballet-opening h1 { font-size: clamp(60px,min(8.45vw,15vh),176px); }
+.ballet-kicker {
+  font-size: clamp(10px,.8vw,14px); line-height: 1.4; font-weight: 650;
+  letter-spacing: .19em; text-transform: uppercase; margin: 0 0 clamp(13px,1.5vh,24px);
+}
+.ballet-note { font-size: clamp(.92rem,1.12vw,1.3rem); line-height: 1.42; max-width: 30ch; }
+.ballet-opening .ballet-note { margin: clamp(18px,3.2vh,38px) 0 17px; }
+.ballet-button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 16px;
+  min-height: 44px; padding: 10px 21px; border: 1px solid currentColor; border-radius: 99px;
+  text-transform: uppercase; letter-spacing: .11em; font-size: .71rem; font-weight: 750;
+}
+.ballet-button span { font: 1.04rem/1 Arial,sans-serif; }
+.ballet-opening .ballet-button { background: var(--cream); color: #7f2b16; border-color: var(--cream); }
+.ballet-middle, .ballet-finale { opacity: 0; color: var(--espresso); }
+.ballet-middle { top: 25%; width: 31%; }
+.ballet-middle h2 { font-size: clamp(48px,min(5vw,10vh),94px); }
+.ballet-middle .ballet-note { margin-top: 21px; max-width: 25ch; font-size: clamp(.88rem,1.02vw,1.06rem); }
+.ballet-finale { inset: 0; text-align: center; pointer-events: none; }
+.ballet-finale .ballet-kicker { position: absolute; top: 7%; width: 100%; margin: 0; }
+.ballet-finale h2 { position: absolute; top: 14%; width: 100%; font-size: clamp(48px,min(6.95vw,11.5vh),146px); }
+.ballet-finale .ballet-button {
+  position: absolute; bottom: 12%; left: 50%; transform: translateX(-50%); white-space: nowrap;
+  min-width: 220px; border-color: #715b47; color: var(--espresso);
+}
+.ballet-finale:not([aria-hidden=true]) .ballet-button { pointer-events: auto; }
+.ballet-label {
+  position: absolute; display: flex; align-items: center; gap: .55em; color: var(--espresso); opacity: 0;
+  font: italic 600 clamp(15px,1.55vw,30px)/1.05 Cormorant,Georgia,serif;
+}
+.ballet-label::before { content: ""; width: clamp(16px,3.6vw,70px); height: 1px; background: currentColor; opacity: .6; }
+.label-lime { left: 74%; top: 22%; }
+.label-prawn { left: 75%; top: 67%; }
+.label-scallion, .label-noodles { flex-direction: row-reverse; }
+.label-scallion { right: 60.5%; top: 41%; }
+.label-noodles { right: 54%; top: 76%; }
+.ballet-rail {
+  position: absolute; right: 2.6%; top: 49%; transform: translateY(-50%); z-index: 3;
+  display: none; flex-direction: column; align-items: end;
+}
+.ballet-rail a { min-width: 44px; min-height: 34px; display: flex; align-items: center; justify-content: flex-end; gap: 6px; }
+.ballet-rail span { opacity: 0; font-size: .62rem; font-variant-numeric: tabular-nums; letter-spacing: .1em; }
+.ballet-rail i { width: 7px; height: 7px; border: 1px solid currentColor; border-radius: 50%; }
+.ballet-rail a[aria-current] i { background: currentColor; }
+.ballet-rail a[aria-current] span, .ballet-rail a:hover span, .ballet-rail a:focus-visible span { opacity: 1; }
+.ballet-foot {
+  position: absolute; bottom: 2.8%; left: 5.2%; right: 5.2%; z-index: 2;
+  display: none; align-items: center; justify-content: space-between;
+  font-size: .68rem; font-weight: 650; letter-spacing: .12em; text-transform: uppercase;
+}
+[data-interactive] :is(.ballet-foot,.ballet-rail) { display: flex; }
+.ballet-chapter { display: inline-flex; align-items: center; gap: 14px; }
+.ballet-chapter::after { content: ""; width: clamp(22px,4vw,72px); height: 1px; background: currentColor; opacity: .55; order: -1; }
+.ballet-chapter span { font-weight: 500; }
+.ballet-next { display: inline-flex; min-height: 44px; gap: 14px; align-items: center; }
+.ballet-next b { font: 400 1.2rem/1 Georgia,serif; }
+@media (hover:hover) {
+  .ballet-button:hover, .page-home .header-book:hover { color: var(--cream); background: var(--espresso); border-color: var(--espresso); }
+  .ballet-next:hover span { text-decoration: underline; text-underline-offset: 4px; }
+}
+@media (max-width:720px) {
+  .page-home { --bar-height: 56px; }
+  .page-home .header-book { font-size: .7rem; padding: 9px 14px; }
+  .page-home .header .navigation { background: var(--scene-paper); }
+  .page-home .header .navigation a { font-size: .93rem; }
+}
+@media (max-aspect-ratio:4/5), (max-width:700px) and (max-aspect-ratio:11/10) {
+  .page-home { --frame-height: max(460px,calc(100svh - var(--bar-height))); }
+  .ballet-opening, .ballet-middle { inset: 0; transform: none; width: auto; text-align: center; pointer-events: none; }
+  .ballet-opening .ballet-kicker, .ballet-middle .ballet-kicker { position: absolute; top: 5%; width: 100%; margin: 0; }
+  .ballet-opening h1, .ballet-middle h2 {
+    position: absolute; top: 10%; width: 100%; font-size: min(10.1vw,8.2vh); line-height: .98; word-spacing: .08em;
+  }
+  .ballet-copy br { display: none; }
+  .ballet-opening .ballet-note, .ballet-middle .ballet-note {
+    position: absolute; top: 72%; left: 50%; transform: translateX(-50%); width: 85%;
+    max-width: 31ch; margin: 0; font-size: clamp(.83rem,3.15vw,1.16rem);
+  }
+  .ballet-opening .ballet-button { position: absolute; top: 81%; left: 50%; transform: translateX(-50%); white-space: nowrap; }
+  .ballet-opening:not([aria-hidden=true]) .ballet-button { pointer-events: auto; }
+  [data-object=bite] { width: 107%; height: 51%; left: 57%; top: 45%; }
+  [data-object=plate] { width: 96%; height: 46%; }
+  [data-object=noodles] { width: 45%; height: 46%; }
+  [data-object=prawn] { width: 18%; height: 17%; }
+  [data-object=lime] { width: 13%; height: 12%; }
+  [data-object=scallion] { width: 13%; height: 10%; }
+  .ballet-label { font-size: clamp(14px,3.9vw,23px); gap: 4px; }
+  .ballet-label::before { width: 13px; }
+  .label-scallion { left: 5%; right: auto; top: 35%; flex-direction: row; }
+  .label-prawn { right: 4%; left: auto; top: 61%; }
+  .label-lime { left: 69%; top: 26%; }
+  .label-noodles { right: 57%; top: 64%; }
+  .ballet-finale .ballet-kicker { top: 14%; }
+  .ballet-finale h2 { top: 21%; font-size: 11.3vw; }
+  .ballet-finale .ballet-button { bottom: 23%; min-width: 0; }
+  [data-interactive] .ballet-rail { flex-direction: row; left: 50%; right: auto; top: auto; bottom: 2%; transform: translateX(-50%); }
+  .ballet-rail a { min-width: 28px; min-height: 42px; justify-content: center; }
+  .ballet-rail span { display: none; }
+  .ballet-foot { bottom: 2%; font-size: .57rem; letter-spacing: .08em; pointer-events: none; }
+  .ballet-next { pointer-events: auto; gap: 6px; }
+  .ballet-chapter { gap: 5px; }
+  .ballet-chapter::after { display: none; }
+}
+@media (max-width:355px) and (orientation:portrait) {
+  .ballet-chapter span { display: none; }
+  .ballet-rail a { min-width: 24px; }
+}
+@media (max-height:520px) and (min-aspect-ratio:11/10) {
+  .page-home { --bar-height: 48px; --frame-height: max(250px,calc(100svh - var(--bar-height))); }
+  .ballet-opening h1 { font-size: 13.9vh; }
+  .ballet-opening .ballet-note,.ballet-middle .ballet-note { margin: 9px 0; font-size: .78rem; }
+  .ballet-kicker { margin-bottom: 8px; font-size: 9px; }
+  .ballet-middle { top: 36%; }
+  .ballet-button { min-height: 33px; padding: 6px 12px; font-size: .6rem; }
+  .ballet-rail a { min-height: 24px; }
+  .ballet-foot { bottom: 0; }
+}

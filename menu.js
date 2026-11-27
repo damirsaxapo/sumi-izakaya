@@ -34,6 +34,7 @@
   async function turnPhoto(item, direction) {
     const revision = ++photoRevision;
     photo.getAnimations().forEach(animation => animation.cancel());
+    plate.dataset.dish = item.dataset.dish;
     photo.src = item.querySelector("img").src;
     photo.alt = item.querySelector(".item-name").textContent;
     plate.dataset.loading = "true";
@@ -75,7 +76,7 @@
     waitingForBack = false;
     const query = new URLSearchParams(location.search);
     showCategory(query.get("category"));
-    const item = dishes.get(query.get("dish"));
+    const item = dishes.get(query.get("dish") || location.hash.slice(1));
     if (item) {
       if (!readingOrder.includes(item)) showCategory(item.closest("[data-section]").dataset.section);
       showDish(item, direction);
@@ -102,6 +103,10 @@
     }
     const url = new URL(location.href);
     url.searchParams.delete("dish");
+    if (dishes.has(url.hash.slice(1))) {
+      url.hash = "";
+      if (url.searchParams.has("category")) url.searchParams.set("category", catalog.dataset.category);
+    }
     history.replaceState(history.state, "", url);
     applyLocation();
   }

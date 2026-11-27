@@ -223,3 +223,20 @@
   .page-menu .menu-item summary:hover img { transform: none; }
 }
 .dish-plate[data-loading] img { visibility: hidden; }
+
+/* The illustrated signature plate sits on the same warm studio surface in both views. */
+.menu-item[data-dish="yakisoba"] .item-photo,
+.dish-plate[data-dish="yakisoba"] {
+  background: radial-gradient(ellipse at 45% 32%, #fff9e8, #f0e3c9 80%, #e2d2b5);
+}
+.menu-item[data-dish="yakisoba"] .item-photo img,
+.dish-plate[data-dish="yakisoba"] img {
+  object-fit: contain;
+  padding: 5%;
+  filter: drop-shadow(0 8px 7px rgb(68 46 21 / .18));
+}
+.menu-item#yakisoba { scroll-margin-top: 85px; }
+.menu-section[data-section="noodles"] .menu-item { grid-column: 1 / -1; }
+@media (min-width: 601px) {
+  .menu-section[data-section="noodles"] .item-photo { aspect-ratio: 2.4; }
+}
