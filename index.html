@@ -6,11 +6,11 @@
   <meta name="description" content="Якисоба с креветками от вока до тарелки. Откройте меню SUMI, загляните на кухню и выберите стол в японской идзакае."><link rel="canonical" href="https://damirsaxapo.github.io/sumi-izakaya/">
   <meta property="og:type" content="website"><meta property="og:locale" content="ru_RU">
   <meta property="og:title" content="SUMI — японская идзакая и кафе"><meta property="og:description" content="Якисоба с креветками от вока до тарелки. Откройте меню SUMI, загляните на кухню и выберите стол в японской идзакае.">
-  <meta property="og:url" content="https://damirsaxapo.github.io/sumi-izakaya/"><meta property="og:image" content="https://damirsaxapo.github.io/sumi-izakaya/assets/share.jpg?v=5"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Лапша с креветкой и лаймом на палочках — SUMI">
+  <meta property="og:url" content="https://damirsaxapo.github.io/sumi-izakaya/"><meta property="og:image" content="https://damirsaxapo.github.io/sumi-izakaya/assets/share.jpg?v=6"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Лапша с креветкой и лаймом на палочках — SUMI">
   <meta name="twitter:card" content="summary_large_image"><link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="assets/ballet-bite.webp"><link rel="preload" as="font" type="font/woff2" href="assets/playfair.woff2" crossorigin><link rel="preload" href="assets/manrope.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="style.css?v=5"><link rel="stylesheet" href="multipage.css?v=5">
-  <link rel="stylesheet" href="home.css?v=5"><script src="common.js?v=5" defer></script><script src="home.js?v=5" defer></script><link rel="stylesheet" href="ballet.css?v=5"><script src="ballet.js?v=5" defer></script>
+  <link rel="stylesheet" href="style.css?v=6"><link rel="stylesheet" href="multipage.css?v=6">
+  <link rel="stylesheet" href="home.css?v=6"><script src="common.js?v=6" defer></script><script src="home.js?v=6" defer></script><link rel="stylesheet" href="ballet.css?v=6"><script src="ballet.js?v=6" defer></script>
 </head>
 <body class="page-home">
 <a class="skip" href="#main">К содержанию</a>
@@ -46,12 +46,16 @@
       <p class="ballet-kicker">Состав блюда</p>
       <h2>Внутри<br> якисобы.</h2>
       <p class="ballet-note">Креветки подрумяниваем отдельно. Лапшу перемешиваем с соусом, зелёный лук кладём в самом конце.</p>
+      <button class="ballet-film-trigger" type="button" aria-haspopup="dialog" aria-controls="ballet-film">Посмотреть, как жарим</button>
       <span class="visually-hidden">Пшеничная лапша, креветки, свежий лайм и зелёный лук.</span>
     </div>
     <div class="ballet-copy ballet-finale" data-copy="2" inert aria-hidden="true">
       <p class="ballet-kicker">Подача · Якисоба с креветками</p>
       <h2>Ваш стол ждёт.</h2>
-      <a class="ballet-button" href="visit.html#booking">Забронировать стол <span aria-hidden="true">↗</span></a>
+      <div class="ballet-serving-actions">
+        <a class="ballet-button" href="visit.html#booking">Забронировать стол <span aria-hidden="true">↗</span></a>
+        <button class="ballet-film-trigger" type="button" aria-haspopup="dialog" aria-controls="ballet-film">Посмотреть, как жарим</button>
+      </div>
     </div>
     <nav class="ballet-rail" aria-label="Главы истории о якисобе">
       <a href="#top" aria-label="Первая глава. С вока" aria-current="step"><span>01</span><i></i></a>
@@ -63,6 +67,18 @@
     </div>
   </div>
 </section>
+
+<dialog id="ballet-film" class="ballet-film" aria-labelledby="ballet-film-title">
+  <header class="ballet-film-head">
+    <h2 id="ballet-film-title">Якисоба на сковороде</h2>
+    <button type="button" class="ballet-film-close" aria-label="Закрыть видео">×</button>
+  </header>
+  <video controls playsinline muted preload="none" poster="assets/motion-noodles.webp" aria-label="Обжаривание японской лапши с овощами на сковороде">
+    <source src="assets/motion-noodles.mp4" type="video/mp4">
+    <a href="assets/motion-noodles.mp4">Открыть видео с якисобой</a>
+  </video>
+  <p class="ballet-film-credit">Съёмка — FASTILY. <a href="https://commons.wikimedia.org/wiki/File:Yakisoba_cooking_1_2020-05-18.webm">Оригинал на Wikimedia Commons</a>. Фрагмент сокращён и перекодирован без звука, для обложки взят кадр из видео. Фрагмент и обложка — <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
+</dialog>
 
 <nav id="restaurant" class="home-index wrap" aria-label="Разделы ресторана">
   <a href="menu.html">Меню<span>Суши, робата и кафе</span></a>

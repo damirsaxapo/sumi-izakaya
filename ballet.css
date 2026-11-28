@@ -90,11 +90,43 @@ html:has(.ballet) { scroll-padding-top: 0; }
 .ballet-finale { inset: 0; text-align: center; pointer-events: none; }
 .ballet-finale .ballet-kicker { position: absolute; top: 7%; width: 100%; margin: 0; }
 .ballet-finale h2 { position: absolute; top: 14%; width: 100%; font-size: clamp(48px,min(6.95vw,11.5vh),146px); }
+.ballet-serving-actions {
+  position: absolute; bottom: 10%; left: 50%; transform: translateX(-50%); white-space: nowrap;
+  display: flex; align-items: center; justify-content: center; gap: clamp(14px,2vw,32px);
+}
 .ballet-finale .ballet-button {
-  position: absolute; bottom: 12%; left: 50%; transform: translateX(-50%); white-space: nowrap;
-  min-width: 220px; border-color: #715b47; color: var(--espresso);
+  min-width: 200px; border-color: #715b47; color: var(--espresso);
 }
 .ballet-finale:not([aria-hidden=true]) .ballet-button { pointer-events: auto; }
+.ballet-film-trigger {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px;
+  padding: 5px 2px; border: 0; background: transparent; color: var(--espresso);
+  font-size: .81rem; font-weight: 700; text-decoration: underline; text-underline-offset: 4px;
+}
+.ballet-film-trigger::before {
+  content: ""; width: 0; height: 0; border-style: solid; border-color: transparent;
+  border-width: 5px 0 5px 8px; border-left-color: currentColor;
+}
+.ballet-copy:not([aria-hidden=true]) .ballet-film-trigger { pointer-events: auto; }
+.ballet-middle .ballet-film-trigger { margin-top: 8px; }
+.ballet-film {
+  width: min(840px, calc(100% - 28px)); max-height: 92dvh; padding: 0; margin: auto;
+  border: 1px solid #52281c; overflow: auto; overscroll-behavior: contain;
+  background: var(--cream); color: var(--espresso);
+}
+.ballet-film::backdrop { background: rgb(28 15 10 / .8); }
+.ballet-film-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  background: var(--rust); color: var(--cream); padding: 12px clamp(14px, 2.5vw, 28px);
+}
+.ballet-film-head h2 { font: 550 clamp(1.45rem,3vw,2.6rem)/1 "Playfair SUMI", Georgia, serif; letter-spacing: -.045em; }
+.ballet-film-close {
+  flex: 0 0 auto; width: 44px; height: 44px; border-radius: 50%; border: 1px solid currentColor;
+  background: transparent; color: inherit; font: 400 1.65rem/1 Manrope, Arial, sans-serif;
+}
+.ballet-film video { display: block; width: 100%; aspect-ratio: 16/9; max-height: 64dvh; object-fit: contain; background: #1e1410; }
+.ballet-film-credit { padding: 14px clamp(14px,2.5vw,28px) 17px; font-size: .84rem; line-height: 1.5; }
+.ballet-film-credit a { text-decoration: underline; text-underline-offset: 2px; }
 .ballet-label {
   position: absolute; display: flex; align-items: center; gap: .55em; color: var(--espresso); opacity: 0;
   font: italic 600 clamp(15px,1.55vw,30px)/1.05 Cormorant,Georgia,serif;
@@ -163,7 +195,9 @@ html:has(.ballet) { scroll-padding-top: 0; }
   .label-noodles { right: 57%; top: 64%; }
   .ballet-finale .ballet-kicker { top: 14%; }
   .ballet-finale h2 { top: 21%; font-size: 11.3vw; }
-  .ballet-finale .ballet-button { bottom: 23%; min-width: 0; }
+  .ballet-serving-actions { flex-direction: column; bottom: 12.5%; gap: 0; }
+  .ballet-finale .ballet-button { min-width: 0; }
+  .ballet-middle .ballet-film-trigger { position: absolute; bottom: 8%; left: 50%; transform: translateX(-50%); margin: 0; white-space: nowrap; }
   [data-interactive] .ballet-rail { flex-direction: row; left: 50%; right: auto; top: auto; bottom: 2%; transform: translateX(-50%); }
   .ballet-rail a { min-width: 28px; min-height: 42px; justify-content: center; }
   .ballet-rail span { display: none; }
@@ -185,4 +219,50 @@ html:has(.ballet) { scroll-padding-top: 0; }
   .ballet-button { min-height: 33px; padding: 6px 12px; font-size: .6rem; }
   .ballet-rail a { min-height: 24px; }
   .ballet-foot { bottom: 0; }
+  .ballet-serving-actions { bottom: 8.5%; }
+  .ballet-middle .ballet-film-trigger { min-height: 32px; margin-top: 0; }
+  .ballet-film-head { padding-block: 5px; }
+  .ballet-film-close { height: 36px; width: 36px; }
+}
+
+.ballet-live-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  visibility: hidden;
+}
+.has-live-mesh .ballet-live-art { visibility: visible; }
+.has-live-mesh :is(img[data-object=bite], img[data-object=noodles]) { visibility: hidden; }
+.ballet-pause {
+  position: absolute;
+  top: 2.2%;
+  right: 2.7%;
+  z-index: 3;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-content: center;
+  border: 1px solid color-mix(in srgb, currentColor 52%, transparent);
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+}
+.ballet-pause[hidden] { display: none; }
+.ballet-pause::before {
+  content: "";
+  width: 6px;
+  height: 10px;
+  border-inline: 2px solid currentColor;
+}
+.ballet-pause[aria-pressed=true]::before {
+  width: 0;
+  height: 0;
+  border: solid transparent;
+  border-width: 5px 0 5px 8px;
+  border-left-color: currentColor;
+}
+@media(max-width: 720px), (max-height: 520px) {
+  .ballet-pause { width: 32px; height: 32px; right: 3%; }
 }
